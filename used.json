@@ -48,7 +48,9 @@
   "C02|n_fr_h0|B",
   "A|n_fr_h1|A",
   "X4|n_fr_h5|B",
-  "Z1|n_fr_h7|A"
+  "Z1|n_fr_h7|A",
+  "C|n_fr_h6|B",
+  "C02|cp_fr_h1|A"
  ],
  "log": [
   {
@@ -256,6 +258,30 @@
    "code": "pole14",
    "tot": 10.6,
    "made": "2026-11-27T02:15:22"
+  },
+  {
+   "file": "out/2026-12-01_fr_B_C_n_fr_h6.mp4",
+   "lang": "fr",
+   "fmt": "B",
+   "base": "C",
+   "hook": "n_fr_h6",
+   "song": "free",
+   "caption": "code hacoo black friday 🔥 POLE14 = -14% (jusqu'à 14 €) + livraison gratuite #hacoo #codepromohacoo #hacco #codereduction",
+   "code": "pole14",
+   "tot": 10.6,
+   "made": "2026-11-29T02:14:39"
+  },
+  {
+   "file": "out/2026-12-02_fr_A_C02_cp_fr_h1.mp4",
+   "lang": "fr",
+   "fmt": "A",
+   "base": "C02",
+   "hook": "cp_fr_h1",
+   "song": "arrochadeira",
+   "caption": "l'astuce pour payer moins sur hacoo 🤫 POLE14 = -14% (jusqu'à 14 €) + livraison gratuite #hacoo #codepromohacoo #hacco #codereduction",
+   "code": "pole14",
+   "tot": 10.6,
+   "made": "2026-11-29T02:15:01"
   }
  ]
 }
