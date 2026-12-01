@@ -50,7 +50,9 @@
   "X4|n_fr_h5|B",
   "Z1|n_fr_h7|A",
   "C|n_fr_h6|B",
-  "C02|cp_fr_h1|A"
+  "C02|cp_fr_h1|A",
+  "C04|cp_fr_h3|B",
+  "D|cp_fr_h5|A"
  ],
  "log": [
   {
@@ -282,6 +284,30 @@
    "code": "pole14",
    "tot": 10.6,
    "made": "2026-11-29T02:15:01"
+  },
+  {
+   "file": "out/2026-12-03_fr_B_C04_cp_fr_h3.mp4",
+   "lang": "fr",
+   "fmt": "B",
+   "base": "C04",
+   "hook": "cp_fr_h3",
+   "song": "es666",
+   "caption": "le code hacoo qui marche cet hiver ❄️ POLE14 = -14% (jusqu'à 14 €) + livraison gratuite #hacoo #codepromohacoo #hacco #codereduction",
+   "code": "pole14",
+   "tot": 10.6,
+   "made": "2026-12-01T02:17:42"
+  },
+  {
+   "file": "out/2026-12-04_fr_A_D_cp_fr_h5.mp4",
+   "lang": "fr",
+   "fmt": "A",
+   "base": "D",
+   "hook": "cp_fr_h5",
+   "song": "ninao",
+   "caption": "code promo hacoo 2026 qui marche ✅ POLE14 = -14% (jusqu'à 14 €) + livraison gratuite #hacoo #codepromohacoo #hacco #codereduction",
+   "code": "pole14",
+   "tot": 10.6,
+   "made": "2026-12-01T02:18:17"
   }
  ]
 }
