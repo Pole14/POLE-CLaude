@@ -52,7 +52,9 @@
   "C|n_fr_h6|B",
   "C02|cp_fr_h1|A",
   "C04|cp_fr_h3|B",
-  "D|cp_fr_h5|A"
+  "D|cp_fr_h5|A",
+  "B|cp_fr_h6|B",
+  "A|cp_fr_h7|A"
  ],
  "log": [
   {
@@ -308,6 +310,30 @@
    "code": "pole14",
    "tot": 10.6,
    "made": "2026-12-01T02:18:17"
+  },
+  {
+   "file": "out/2026-12-05_fr_B_B_cp_fr_h6.mp4",
+   "lang": "fr",
+   "fmt": "B",
+   "base": "B",
+   "hook": "cp_fr_h6",
+   "song": "coqueta",
+   "caption": "le code hacoo que personne ne donne 🤫 POLE14 = -14% (jusqu'à 14 €) + livraison gratuite #hacoo #codepromohacoo #hacco #codereduction",
+   "code": "pole14",
+   "tot": 10.8,
+   "made": "2026-12-03T02:14:45"
+  },
+  {
+   "file": "out/2026-12-06_fr_A_A_cp_fr_h7.mp4",
+   "lang": "fr",
+   "fmt": "A",
+   "base": "A",
+   "hook": "cp_fr_h7",
+   "song": "lolita",
+   "caption": "ne commande pas sur hacoo sans ce code 👀 POLE14 = -14% (jusqu'à 14 €) + livraison gratuite #hacoo #codepromohacoo #hacco #codereduction",
+   "code": "pole14",
+   "tot": 10.8,
+   "made": "2026-12-03T02:15:17"
   }
  ]
 }
