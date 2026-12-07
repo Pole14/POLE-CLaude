@@ -1,3 +1,6 @@
+# >>> DESDE EL 7 DIC 2026 MANDA engine/v2/NOCHE.md <<<
+Sigue SOLO engine/v2/NOCHE.md (cupón SE25 en todas las cuentas, tanda de mañana+tarde cada noche, test de formatos). Todo lo de abajo es histórico: no uses factory.py ni vídeos de 120/POLE14.
+
 # Tarea automática: fábrica de vídeos Hacoo (POLE14)
 
 ## >>> NOVEDAD 13 nov 2026 (noche) — CUPÓN BLACKF (200 €) <<<

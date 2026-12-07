@@ -1,2 +1,5 @@
 out/*.mp4
 __pycache__/
+engine/v2/*.mp3
+engine/v2/*_ali.json
+engine/v2/*_tts.json
