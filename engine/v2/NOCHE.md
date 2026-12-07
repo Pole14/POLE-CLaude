@@ -4,7 +4,7 @@ Objetivo de Pol: máximas ventas en diciembre. Cada noche fabricas y programas e
 
 ## Reglas fijas
 - SOLO cupón SE25 (-25 % + envío gratis; la grabación muestra el envío a 0,00 €). Nada de 120/180/POLE14 en vídeos nuevos. Lo que ya estaba programado de 120 se deja tal cual.
-- No borres ni cambies publicaciones existentes. Máximo 2 por cuenta y día (mañana 09:00–11:30 y tarde 18:00–20:30, minutos no redondos, cuentas separadas ≥ 15 min).
+- No borres ni cambies publicaciones existentes. Máximo 2 por cuenta y día CONTANDO las que ya hay programadas (getScheduledPosts; @hacoocupones y @90hacoo14 tienen la granja del 3 dic hasta ~13 dic: no les añadas nada esos días) (mañana 09:00–11:30 y tarde 18:00–20:30, minutos no redondos, cuentas separadas ≥ 15 min).
 - Vídeo distinto en cada cuenta (no subas el mismo mp4 a dos cuentas). Grabación, texto y voz en el mismo idioma.
 - Nada falso: el -90 % es la bienvenida de Hacoo, no del código; sin "el mejor", sin urgencia inventada.
 - Iconos: SOLO los emojis de Pol de engine/emo (nada dibujado a mano, nada de cruces o confeti hechos con formas).
