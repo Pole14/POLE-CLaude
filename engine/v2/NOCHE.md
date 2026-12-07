@@ -12,7 +12,7 @@ Objetivo de Pol: máximas ventas en diciembre. Cada noche fabricas y programas e
 
 ## Cuentas (getBrandSettings; cualquier marca TikTok nueva también)
 ES (grabación se25.mp4): @hacoocupones 7801775, @90hacoo14 7802274, @hacook1ng 8031213, @chinahero01 8634780, @hacooesp 8634824, @pole14.codes 8634834.
-FR: @code.promo.hacoo 7801996, @desc.pole 7968754, @reductionsxhacoo 8634819 → NO hay grabación francesa con SE25. No programes nada en FR hasta que exista `engine/v2/fr_se25.mp4`; avisa a Pol una vez.
+FR (grabación fr_se25.mp4: £36.15 → £27.11, livraison £0.00; plantillas jobs/navidad_fr.json y jobs/error_fr.json; en FR solo esos 2 formatos hasta que haya más): @code.promo.hacoo 7801996, @desc.pole 7968754, @reductionsxhacoo 8634819. FR va mejor por la mañana (07:30–10:00) y por la tarde 18:00–20:30.
 Codigos_hacoo 8634717 solo tiene YouTube conectado: no programar hasta que tenga TikTok.
 
 ## Preparar
