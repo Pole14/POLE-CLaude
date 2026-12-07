@@ -5,6 +5,7 @@ Valores de la grabación se25.mp4: 70,94€ -> 53,20€, envío 0,00€, tarjeta
 """
 import json, sys
 kind, jid, title, hook = sys.argv[1:5]
+LANG = sys.argv[5] if len(sys.argv) > 5 else "es"
 P0, P1, CODE = "70,94€", "53,20€", "SE25"
 FIELD = dict(code=CODE, chunks=["SE", "25"], words=["k1", "k2"], press="t6", ok="res", y=920, title="CASILLA DEL CUPÓN",
              ph="Código de cupón", btn="SOLICITAR", ok_txt="APLICADO", ok_line="ENVÍO GRATIS + 25%")
@@ -36,4 +37,22 @@ else:
         [{"at": "t8", "type": "stk", "txt": "ERA LA B", "col": "red", "x": 220, "y": 1150, "size": 90, "rot": -4}] + END
     script = (f"[t1]{hook} [p1]Setenta con noventa y cuatro. [t2]¿A, sesenta y uno? [a2]¿B, cincuenta y tres? [a3]¿O C, treinta y cinco? [t3]Comenta tu respuesta. "
               f"[t5]Mira, la casilla del cupón. [tk]Escribo [k1]ese, e, [k2]veinticinco, [t6]solicitar, [res]aplicado. [t7]Y el total... [r2]cincuenta y tres con veinte. [t8]Era la B. [t9]Guárdalo para Navidad.")
-print(json.dumps({"id": jid, "rec": "se25.mp4", "code": CODE, "wm": [CODE, "-25%", "HACOO", "NAVIDAD"], "script": script, "phone": PHONE, "events": E}, ensure_ascii=False))
+D = {"id": jid, "rec": "se25.mp4", "code": CODE, "wm": [CODE, "-25%", "HACOO", "NAVIDAD"], "script": script, "phone": PHONE, "events": E}
+if LANG == "fr":
+    TR = {"70,94€": "£36.15", "53,20€": "£27.11", "CASILLA DEL CUPÓN": "CASE DU COUPON", "Código de cupón": "Code promo", "SOLICITAR": "APPLIQUER", "APLICADO": "APPLIQUÉ",
+          "ENVÍO GRATIS + 25%": "LIVRAISON OFFERTE + 25%", "GUÁRDALO": "ENREGISTRE", "GUÁRDALO|PARA NAVIDAD": "ENREGISTRE|POUR NOËL", "-25% + ENVÍO 0€": "-25% + LIVRAISON 0",
+          "EL TOTAL": "LE TOTAL", "PASO 1": "ÉTAPE 1", "PASO 2": "ÉTAPE 2", "TU CARRITO": "TON PANIER", "CARRITO Y PAGAR": "PANIER PUIS PAYER", "CÓDIGO SE25": "CODE SE25",
+          "TUTORIAL": "TUTO", "ADIVINA": "DEVINE", "MIRA": "REGARDE", "A) 61€": "A) £30", "B) 53€": "B) £27", "C) 35€": "C) £18", "COMENTA A, B O C": "A, B OU C EN COMM", "ERA LA B": "C'ÉTAIT LA B"}
+    def tr(o):
+        if isinstance(o, dict): return {k: tr(v) for k, v in o.items()}
+        if isinstance(o, list): return [tr(v) for v in o]
+        return TR.get(o, o) if isinstance(o, str) else o
+    D["events"] = tr(E); D["rec"] = "fr_se25.mp4"; D["phone"] = [["t7", 9.5, 11.8]]; D["wm"] = [CODE, "-25%", "HACOO", "NOËL"]
+    if kind == "tutorial":
+        D["script"] = (f"[t1]{hook} [t4]Étape un, [s1]ton panier, puis payer. [t5]Étape deux, la case du coupon. [tk]Écris [k1]S, E, [k2]vingt-cinq, "
+                       f"[t6]appuie sur appliquer, [res]appliqué. [t7]Étape trois, regarde le total : [r2]vingt-sept livres onze, et livraison gratuite. [t9]Enregistre-la pour tes achats de Noël.")
+    else:
+        D["script"] = (f"[t1]{hook} [p1]Trente-six livres quinze. [t2]A, trente ? [a2]B, vingt-sept ? [a3]Ou C, dix-huit ? [t3]Dis-le en commentaire. "
+                       f"[t5]Regarde, la case du coupon. [tk]J'écris [k1]S, E, [k2]vingt-cinq, [t6]appliquer, [res]appliqué. [t7]Et le total... [r2]vingt-sept livres onze. [t8]C'était la B. [t9]Enregistre-la pour Noël.")
+print(json.dumps(D, ensure_ascii=False))
+
