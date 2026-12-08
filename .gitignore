@@ -3,3 +3,8 @@ __pycache__/
 engine/v2/*.mp3
 engine/v2/*_ali.json
 engine/v2/*_tts.json
+engine/v3/jobs/*.mp4
+engine/v3/jobs/*.mp3
+engine/v3/jobs/*_tts.json
+engine/v3/jobs/*.log
+engine/v3/jobs/*_sheet.jpg

@@ -30,23 +30,26 @@ FR (grabación fr_se25.mp4: £36.15 → £27.11, livraison £0.00; plantillas jo
 - Puntuación por FORMATO y por GANCHO = mediana de visitas a 24 h normalizada por la mediana de la cuenta (así una cuenta grande no tapa a las pequeñas).
 - GANADOR: vídeo ≥ 3× la mediana de su cuenta o ≥ 10.000 visitas. Formato/gancho ganador: mediana normalizada ≥ 1,5 con ≥ 3 vídeos.
 
-## Decidir la tanda (exploit / explore)
-- Sin datos aún: reparte los 4 formatos por igual y un gancho distinto en cada vídeo.
-- Con datos: ~60 % de los huecos al mejor formato (con variaciones del gancho ganador, nunca el mismo texto), ~25 % al segundo, ~15 % a pruebas nuevas (gancho nuevo, ángulo nuevo o variante de formato).
-- Si hay un vídeo GANADOR: al día siguiente 3–4 variantes suyas (mismo formato y ángulo, gancho reescrito) en otras cuentas.
-- Un formato que queda último 3 noches seguidas se aparca una semana.
+## Decidir la tanda (CAMBIO 8 DIC: vuelta al checkout)
+Análisis del 8 dic: los 4 formatos v2 (error/navidad/tutorial/adivina) se quedaron en 380–930 visitas (solo 1.724 el tutorial de @hacook1ng), igual o peor que los checkouts de antes. Además el se25.mp4 ES estuvo cortado a 6 s el 7–8 dic (no se veía el 53,20 €); ya está arreglado (12,8 s).
+Lo que SÍ ha despegado en noviembre-diciembre:
+- ángulo "cómo funciona DE VERDAD / las 3 reglas / lo que nadie te dice" (38.645 en @reductionsxhacoo, 3.046 en @hacooesp);
+- ahorro concreto propio ("pagué 53€ en vez de 70€", "pedido a 0€"), "regalos de Navidad por 0€" (4.027);
+- vídeos cortos de checkout real con descripción corta.
+Por eso desde el 9 dic el formato base es el CHECKOUT de engine/v3 (tn5.py: grabación real a pantalla completa, texto TikTok, flecha/círculo, código grande, rectángulo, MÚSICA de fondo estable).
+- v2 (error/navidad/tutorial/adivina) queda aparcado: como mucho 1 vídeo de cada 6 como prueba.
+- Rota la intro de cada job: hook apilado (C1/C7), payoff (C2/C8), search (C3/F2), logo (C4/F3), split (C5), voucher (C6). Rota los ángulos de arriba.
+- Cuando haya datos 24 h de los v3: ~60 % al mejor ángulo+intro, ~25 % al segundo, ~15 % pruebas.
+- Si hay un vídeo GANADOR: al día siguiente 3–4 variantes suyas (mismo ángulo e intro, gancho reescrito, otra canción) en otras cuentas.
 
-## Formatos (motores en engine/v2, todos con la grabación real se25.mp4)
-1. `error` → `err.py jobs/<id>.json out.mp4` (plantilla jobs/error.json: "el error que todos cometen", error 1/2 y la buena manera).
-2. `navidad` → `xmrec.py` (plantilla jobs/navidad.json: grabación grande en tarjeta, fondo navideño, título que cambia por paso).
-3. `tutorial` → `python3 mk.py tutorial ID "TÍTULO L1|L2" "frase de gancho" > jobs/ID.json` y `infog4.py jobs/ID.json out.mp4`.
-4. `adivina` → `python3 mk.py adivina ID "TÍTULO|L2" "frase de gancho"` + infog4.py (comentarios A/B/C).
-Para un vídeo nuevo copia la plantilla, cambia SOLO `id` (único, nunca reutilizar: la caché de voz va por id), el gancho (frase [t1]/[h] del script y su título) y, si quieres, el cierre. No toques tiempos de la grabación (anchors, views, rects, blur) salvo que revises fotogramas.
-Ganchos: frase corta con "hacoo" y la palabra de búsqueda (código/cupón/descuento) al principio; varía ángulo (error, navidad, ahorro, tutorial, pregunta, "no pagues", "pocos lo saben" solo si no es falso). Mira `claude/ganchos-top20.md` y `claude/banco-ganchos.md`.
+## Formato v3 (engine/v3/tn5.py)
+- Copia el job más parecido de engine/v3/jobs (C1–C8 ES con se25.mp4, F1–F3 FR con fr_se25.mp4), cambia `id` (único), `say` (frase de gancho + "escribe ese, e, veinticinco…", ≤ 11 s de voz), `hook`/`intro.lines`, `end` y `song`. No toques `ev`, `cuts`, `field`, `btn`, `total`.
+- `python3 tn5.py jobs/ID.json --still` → mira jobs/ID_sheet.jpg; luego `python3 tn5.py jobs/ID.json` → jobs/ID_HQ.mp4.
+- MÚSICA: `song` = una canción de /home/claude/pole-claude/music (NUNCA music/_vetadas). Son temas reales para que TikTok reconozca la canción. ES: coqueta, es666, free, arrochadeira, lolita, trend1–5. FR: ninao, parisienne, fr1–fr6. No repitas canción en la misma cuenta 2 días seguidos. Volumen fijo bajo (song_lufs -24), nunca se baja cuando habla la voz.
 
 ## Comprobar cada vídeo
 - Hoja de 8 fotogramas: textos que no se pisan, nada tapa el total ni el código, sin teléfono visible.
-- faster-whisper del audio: dice SE25 (ese, e, veinticinco) y 53,20.
+- faster-whisper del audio: dice SE25 (ese, e, veinticinco). La música se oye de fondo pero no tapa la voz.
 - Si algo falla, arréglalo o descarta ese vídeo; no subas nada dudoso.
 
 ## Codificar y subir (calidad máxima)
