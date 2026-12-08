@@ -45,7 +45,7 @@ Por eso desde el 9 dic el formato base es el CHECKOUT de engine/v3 (tn5.py: grab
 ## Formato v3 (engine/v3/tn5.py)
 - Copia el job más parecido de engine/v3/jobs (C1–C8 ES con se25.mp4, F1–F3 FR con fr_se25.mp4), cambia `id` (único), `say` (frase de gancho + "escribe ese, e, veinticinco…", ≤ 11 s de voz), `hook`/`intro.lines`, `end` y `song`. No toques `ev`, `cuts`, `field`, `btn`, `total`.
 - `python3 tn5.py jobs/ID.json --still` → mira jobs/ID_sheet.jpg; luego `python3 tn5.py jobs/ID.json` → jobs/ID_HQ.mp4.
-- MÚSICA: `song` = una canción de /home/claude/pole-claude/music (NUNCA music/_vetadas). Son temas reales para que TikTok reconozca la canción. ES: coqueta, es666, free, arrochadeira, lolita, trend1–5. FR: ninao, parisienne, fr1–fr6. No repitas canción en la misma cuenta 2 días seguidos. Volumen fijo bajo (song_lufs -24), nunca se baja cuando habla la voz.
+- MÚSICA: `song` = una canción de /home/claude/pole-claude/music (NUNCA music/_vetadas). Son temas reales para que TikTok reconozca la canción. ES: coqueta, es666, free, arrochadeira, lolita, trend1–5. FR: ninao, parisienne, fr1–fr6. Ambos idiomas: gone.mp3 (GONE, GONE / THANK YOU) SOLO con volumen bajo: `song_lufs` -28. No repitas canción en la misma cuenta 2 días seguidos. Volumen fijo bajo (song_lufs -24), nunca se baja cuando habla la voz.
 
 ## Comprobar cada vídeo
 - Hoja de 8 fotogramas: textos que no se pisan, nada tapa el total ni el código, sin teléfono visible.

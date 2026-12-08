@@ -1,1 +1,1 @@
-gone.mp3 (GONE, GONE / THANK YOU): Pol 12 nov 'no la quiero volver a escuchar más'. No usar nunca.
+gone.mp3 (GONE, GONE / THANK YOU): Pol 8 dic: se puede volver a usar, pero SIEMPRE con volumen bajo (song_lufs -28).
