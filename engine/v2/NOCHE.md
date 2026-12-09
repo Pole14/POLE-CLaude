@@ -3,7 +3,7 @@
 Objetivo de Pol: máximas ventas en diciembre. Cada noche fabricas y programas en Metricool la tanda de MAÑANA (mañana + tarde) en todas las cuentas, y vas testeando formatos y ganchos hasta encontrar ganadores. Tú decides; Pol no revisa antes.
 
 ## Reglas fijas
-- SOLO cupón SE25 (-25 % + envío gratis; la grabación muestra el envío a 0,00 €). Nada de 120/180/POLE14 en vídeos nuevos. Lo que ya estaba programado de 120 se deja tal cual.
+- Códigos: ver "Códigos" en la sección de la receta (desde el 9 dic: HACOO180 ES + 120HACOO FR + algo de SE25).
 - No borres ni cambies publicaciones existentes. Máximo 2 por cuenta y día CONTANDO las que ya hay programadas (getScheduledPosts; @hacoocupones y @90hacoo14 tienen la granja del 3 dic hasta ~13 dic: no les añadas nada esos días) (mañana 09:00–11:30 y tarde 18:00–20:30, minutos no redondos, cuentas separadas ≥ 15 min).
 - Vídeo distinto en cada cuenta (no subas el mismo mp4 a dos cuentas). Grabación, texto y voz en el mismo idioma.
 - Nada falso: el -90 % es la bienvenida de Hacoo, no del código; sin "el mejor", sin urgencia inventada.
@@ -52,7 +52,7 @@ Sale de los virales de Pol (150K/100K/93K/53K/38K, ver claude/analisis-virales-1
 - Plantillas: jobs/H1.json (HACOO180 ES, h180.mp4), jobs/K1.json (120HACOO FR, fr120.mp4). Para SE25 usa C7 como base con pre 0 y el mismo estilo de gancho/final.
 - Cambia SOLO id, say, hook, end, song (y seo/descr.). `python3 tn5.py jobs/ID.json --still` → mira ID_sheet.jpg → render.
 - MÚSICA: `song` de /home/claude/pole-claude/music (nunca _vetadas). gone.mp3 siempre con song_lufs -28. Volumen fijo, nunca se baja con la voz. NO pongas música en la cuenta con 2 strikes de marca (cuando Pol diga cuál es, apúntala aquí).
-- Códigos: mientras Pol no diga otra cosa, SE25. (Propuesto el 9 dic: HACOO180 ES + 120HACOO/POLE14 FR + 2–3 SE25/día; pendiente de su sí.)
+- Códigos (Pol 9 dic aprobó los vídeos receta de HACOO180 y 120HACOO: "sube de este estilo"): ES → mayoría HACOO180 (plantilla H1) + 2–3 SE25/día; FR → 120HACOO (plantilla K1) + SE25 FR. Si Pol vuelve a decir solo SE25, se hace solo SE25.
 
 ## Comprobar cada vídeo
 - Hoja de 8 fotogramas: textos que no se pisan, nada tapa el total ni el código, sin teléfono visible.
