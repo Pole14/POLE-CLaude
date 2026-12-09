@@ -38,14 +38,21 @@ Lo que SÍ ha despegado en noviembre-diciembre:
 - vídeos cortos de checkout real con descripción corta.
 Por eso desde el 9 dic el formato base es el CHECKOUT de engine/v3 (tn5.py: grabación real a pantalla completa, texto TikTok, flecha/círculo, código grande, rectángulo, MÚSICA de fondo estable).
 - v2 (error/navidad/tutorial/adivina) queda aparcado: como mucho 1 vídeo de cada 6 como prueba.
-- Rota la intro de cada job: hook apilado (C1/C7), payoff (C2/C8), search (C3/F2), logo (C4/F3), split (C5), voucher (C6). Rota los ángulos de arriba.
+- NADA de intros: todos los vídeos siguen la receta de abajo. Rota ángulos y ganchos, no adornos.
 - Cuando haya datos 24 h de los v3: ~60 % al mejor ángulo+intro, ~25 % al segundo, ~15 % pruebas.
 - Si hay un vídeo GANADOR: al día siguiente 3–4 variantes suyas (mismo ángulo e intro, gancho reescrito, otra canción) en otras cuentas.
 
-## Formato v3 (engine/v3/tn5.py)
-- Copia el job más parecido de engine/v3/jobs (C1–C8 ES con se25.mp4, F1–F3 FR con fr_se25.mp4), cambia `id` (único), `say` (frase de gancho + "escribe ese, e, veinticinco…", ≤ 11 s de voz), `hook`/`intro.lines`, `end` y `song`. No toques `ev`, `cuts`, `field`, `btn`, `total`.
-- `python3 tn5.py jobs/ID.json --still` → mira jobs/ID_sheet.jpg; luego `python3 tn5.py jobs/ID.json` → jobs/ID_HQ.mp4.
-- MÚSICA: `song` = una canción de /home/claude/pole-claude/music (NUNCA music/_vetadas). Son temas reales para que TikTok reconozca la canción. ES: coqueta, es666, free, arrochadeira, lolita, trend1–5. FR: ninao, parisienne, fr1–fr6. Ambos idiomas: gone.mp3 (GONE, GONE / THANK YOU) SOLO con volumen bajo: `song_lufs` -28. No repitas canción en la misma cuenta 2 días seguidos. Volumen fijo bajo (song_lufs -24), nunca se baja cuando habla la voz.
+## Formato v3 = RECETA DE LOS VIRALES (manda desde el 9 dic noche; Pol: "lo demás es slop")
+Sale de los virales de Pol (150K/100K/93K/53K/38K, ver claude/analisis-virales-18-nov.md y claude/receta-viral.md):
+- 9–13 s. Grabación real a pantalla completa desde el segundo 0. SIN intros (nada de logo, buscador, split, voucher, payoff, tarjetas, nieve).
+- Gancho = 3 filas en minúscula, tamaño medio (86), centrado a media pantalla (hook_top ~980 ES / ~1060 FR), la última entre paréntesis con emoji: "cupón de 180€ de hacoo / para navidad / (pedido a 0€ 💸)". La voz dice lo mismo desde el 0,0 s, sin silencio.
+- 🎁CÓDIGO🎁 grande mientras se teclea, círculo/flecha en la casilla y en SOLICITAR, sin tapar el campo.
+- Final: "de 70,94€ a 0,00€ 🚚" + "guárdalo para tu próximo pedido 📌". Nada de ✅✅.
+- Ahorro grande y visible > porcentaje.
+- Plantillas: jobs/H1.json (HACOO180 ES, h180.mp4), jobs/K1.json (120HACOO FR, fr120.mp4). Para SE25 usa C7 como base con pre 0 y el mismo estilo de gancho/final.
+- Cambia SOLO id, say, hook, end, song (y seo/descr.). `python3 tn5.py jobs/ID.json --still` → mira ID_sheet.jpg → render.
+- MÚSICA: `song` de /home/claude/pole-claude/music (nunca _vetadas). gone.mp3 siempre con song_lufs -28. Volumen fijo, nunca se baja con la voz. NO pongas música en la cuenta con 2 strikes de marca (cuando Pol diga cuál es, apúntala aquí).
+- Códigos: mientras Pol no diga otra cosa, SE25. (Propuesto el 9 dic: HACOO180 ES + 120HACOO/POLE14 FR + 2–3 SE25/día; pendiente de su sí.)
 
 ## Comprobar cada vídeo
 - Hoja de 8 fotogramas: textos que no se pisan, nada tapa el total ni el código, sin teléfono visible.
