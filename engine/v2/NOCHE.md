@@ -69,6 +69,12 @@ Sale de los virales de Pol (150K/100K/93K/53K/38K, ver claude/analisis-virales-1
 - `claude/test-winners.md` (Projects; léelo y reescríbelo entero): una fila por vídeo (fecha, hora, cuenta, formato, id, gancho, archivo) y luego sus visitas 24 h/48 h. Arriba, tabla "Ranking de formatos" y "Ranking de ganchos" y la lista de GANADORES.
 - SendUserMessage a Pol, máximo 5 líneas: cuántos vídeos y para qué cuentas, el formato y el gancho que van ganando con números, y lo que falta (p. ej. grabación FR).
 
+## WINNER 10 dic: "3 cupones de Hacoo" (21K visitas, 693 guardados en @codigos_hacoo_)
+- Motor: `engine/v2/lista3.py` (jobs/L1, L2). Gancho "3 cupones/códigos de Hacoo para …" con 3 huecos → solo se rellena el 01 (HACOO180) → "los otros dos no te hacen falta" → REQUISITOS (los que salen en la grabación: no vale en rebajados ni especiales, máx. 180 €, válido hasta agosto 2027) → prueba con la grabación real → "¿no te funciona? escríbeme por MD" → guárdalo.
+- Idea de Pol: decir siempre los requisitos y mandar al MD si no funciona (un comentario decía "no me funcionó ni uno").
+- No decir "el mejor": usar "el que más descuento da" (entre los 3).
+- Prioridad: 3–4 variantes al día en cuentas ES (gancho reescrito, mismo esquema). FR: mismo esquema con 120HACOO + fr120.mp4 (requisitos de su panel).
+
 ## Prioridades tras la revisión 18 (10 dic) — mandan sobre lo de arriba
 - Media general bajando (870 → 771 → 683). Los checkouts cortos de 10–14 s están saturados → **mínimo 20 s** (los ≥20 s rinden +34 %).
 - Formatos que ganan: **quiz "¿cuánto pago? A, B o C"** y **"el error que todos hacen / no pagues así"** (+10–15 %). Mézclalos con infog7 (grabación real): pregunta + 3 opciones al principio, la grabación responde.
