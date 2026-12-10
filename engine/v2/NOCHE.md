@@ -70,6 +70,7 @@ Sale de los virales de Pol (150K/100K/93K/53K/38K, ver claude/analisis-virales-1
 - SendUserMessage a Pol, máximo 5 líneas: cuántos vídeos y para qué cuentas, el formato y el gancho que van ganando con números, y lo que falta (p. ej. grabación FR).
 
 ## Interactivos únicos (10 dic, Pol: "todos únicos y mejores")
+- NUEVO (10 dic tarde): usar `infog7.py` — el tecleo, el botón y el total salen de NUESTRA grabación (recorte casilla+totales), nada dibujado. Estilos: noche, limpio, amarillo, papel. Plantillas jobs/R1 (noche SE25), R2 (limpio SE25), R3 (amarillo HACOO180). Frases naturales y bien dichas, nada de frases hechas raras. infog6 queda obsoleto.
 - Motor: `engine/v2/infog6.py job.json out.mp4` (infog4 + `theme`: crema, azul, rosa, menta, lila).
 - Cada interactivo lleva tema, gancho, guion y pegatinas distintos. Nunca el mismo tema dos veces seguidas en una cuenta; nunca repetir un gancho ya usado (apúntalo en el log).
 - Plantillas: jobs/U1 (azul, "el botón que nadie toca", SE25), U2 (rosa, "sin código / con código", SE25), U3 (menta, "pedido de Navidad a 0€", HACOO180 con h180.mp4), CI1 (crema, "casilla de cupón"). Para uno nuevo: copia una, cambia theme + script + títulos.
