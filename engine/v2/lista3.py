@@ -57,7 +57,7 @@ def rec_img(ts):
     if _last[0] != k: _last[0] = k; _last[1] = Image.fromarray(cv2.cvtColor(cv2.imdecode(CACHE[k], 1), cv2.COLOR_BGR2RGB)).convert('RGBA')
     return _last[1]
 def box(x0, y0, x1, y1): return (x0 * SC, (y0 - CY0) * SC, x1 * SC, (y1 - CY0) * SC)
-FIELD = box(44, 622, 1150, 762); BTN = box(750, 638, 1120, 732); TOTAL = box(44, 1118, 1150, 1206)
+FIELD = box(*J.get('field', [44, 622, 1150, 762])); BTN = box(*J.get('btn', [750, 638, 1120, 732])); TOTAL = box(*J.get('total', [44, 1118, 1150, 1206]))
 
 # ---------- utilidades ----------
 def eo(u): u = max(0, min(1, u)); return 1 - (1 - u) ** 3
@@ -107,7 +107,7 @@ def slot_card(n, it, active):
     for k, ln in enumerate(it[1:3]): d.text((232, 126 + k * 40), ln, font=TT(34, 600), fill=(90, 88, 84) if active else (170, 166, 160))
     return im
 ITEMS = J['items']
-SAVE_PILL = pill('GUÁRDALO', 40, RED, (255, 255, 255))
+SAVE_PILL = pill(J.get('save', 'GUÁRDALO'), 40, RED, (255, 255, 255))
 PRUEBA = pill(J.get('prueba', 'PRUEBA · ' + ITEMS[0][0]), 40, INK, (255, 255, 255))
 TOTP = pill(J['total_pill'], 64, RED, (255, 255, 255))
 NOF = pill(J.get('nof', 'NO TE HACEN FALTA'), 58, RED, (255, 255, 255)).rotate(-4, expand=True, resample=Image.BICUBIC)
@@ -126,7 +126,7 @@ def req_card(n):
             for j, ln in enumerate(r.split('|')): d.text((150, y + j * 52), ln, font=TT(44, 700), fill=INK)
         else: dashed(d, 50, y + 30, SLOT_W - 50, y + 31, GREY, w=4, sides='t')
     return im
-END1 = txt('GUÁRDALO', 150, INK); END2 = txt(J.get('end2', 'para Navidad'), 64, MID, 700)
+END1 = txt(J.get('save', 'GUÁRDALO'), 150 if len(J.get('save', 'GUÁRDALO')) < 10 else 120, INK); END2 = txt(J.get('end2', 'para Navidad'), 64, MID, 700)
 ENDP = [pill(ITEMS[0][0], 72, RED, (255, 255, 255)), pill(J.get('end_md', '¿dudas? escríbeme por MD'), 40, INK, (255, 255, 255))]
 SEO = txt(J.get('seo', 'cupón descuento hacoo diciembre 2026'), 28, (160, 156, 150), 600)
 def card(t):
@@ -217,8 +217,15 @@ ONLY = os.environ.get('STILLS')
 if ONLY:
     for tt in [float(x) for x in ONLY.split(',')]: frame(tt).convert('RGB').save(f'/tmp/{J["id"]}_{tt:.1f}.jpg')
     print(json.dumps({k: round(v, 2) for k, v in T.items()}), round(DUR, 1)); sys.exit()
-p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav,
-                      '-filter_complex', '[1:a]apad,loudnorm=I=-15:TP=-1.5[a]', '-map', '0:v', '-map', '[a]', '-shortest',
+if J.get('song'):   # música de fondo estable (nunca se baja con la voz)
+    sl = J.get('song_lufs', -26); ss = J.get('song_ss', 0)
+    AIN = ['-i', wav, '-i', J['song']]
+    AFC = (f"[1:a]apad,loudnorm=I=-15:TP=-2[v];[2:a]atrim={ss}:{ss + DUR:.2f},asetpts=PTS-STARTPTS,loudnorm=I={sl}:TP=-6,"
+           f"afade=t=in:d=0.15,afade=t=out:st={DUR - 0.6:.2f}:d=0.6[m];[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]")
+else:
+    AIN = ['-i', wav]; AFC = '[1:a]apad,loudnorm=I=-15:TP=-1.5[a]'
+p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-'] + AIN +
+                     ['-filter_complex', AFC, '-map', '0:v', '-map', '[a]', '-shortest',
                       '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
 SCN = sorted(v for k, v in T.items() if k in ('h', 'gd', 'i1', 'nf', 'rq', 'pr', 'res', 't9'))
 def cam(t):

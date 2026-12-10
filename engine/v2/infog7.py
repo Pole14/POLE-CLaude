@@ -197,7 +197,7 @@ def code_block():
     fg = (17, 17, 17) if bg == (255, 255, 255) else (255, 255, 255)
     d.rounded_rectangle((0, 0, w - 1, h - 1), 40, fill=bg)
     for x in range(30, w - 30, 34): d.line((x, 62, x + 16, 62), fill=(200, 200, 200) if bg == (255, 255, 255) else (90, 90, 90), width=4)
-    d.text((w / 2, 34), 'CÓDIGO', font=TT(34), fill=(150, 150, 150), anchor='mm')
+    d.text((w / 2, 34), J.get('code_lbl', 'CÓDIGO'), font=TT(34), fill=(150, 150, 150), anchor='mm')
     d.text((w / 2, 180), code, font=f, fill=fg, anchor='mm')
     return shadowed(im, STY['card'], 40)
 CODE = code_block(); PIN = emo('pin', 140)
@@ -234,7 +234,7 @@ def frame(t):
             paste_c(fr, TAP, ox + (x0 + x1) / 2 + 40 + 90 * (1 - u2), oy + y1 + 40 + 120 * (1 - u2), 1.0, min(1, u2 * 2))
     # pegatinas
     for t0, s in STK:
-        if t0 <= t and (not end or s.get('keep')):
+        if t0 <= t and (not end or s.get('keep')) and not (s.get('until') and t >= T[s['until']]):
             u = (t - t0) / 0.32; sc = eb(u) if u < 1 else 1 + 0.015 * math.sin((t - t0) * 5)
             paste_c(fr, stk_img(s), s.get('x', 540), s.get('y', 1420), sc)
     # cierre
@@ -252,13 +252,28 @@ def frame(t):
         paste_c(fr, im, W / 2, J.get('cap_y', 1560), sc)
     return fr
 
-p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav,
-                      '-filter_complex', '[1:a]apad,loudnorm=I=-15:TP=-1.5[a]', '-map', '0:v', '-map', '[a]', '-shortest',
+if J.get('song'):   # música de fondo estable (nunca se baja con la voz)
+    sl = J.get('song_lufs', -26); ss = J.get('song_ss', 0)
+    AIN = ['-i', wav, '-i', J['song']]
+    AFC = (f"[1:a]apad,loudnorm=I=-15:TP=-2[v];[2:a]atrim={ss}:{ss + DUR:.2f},asetpts=PTS-STARTPTS,loudnorm=I={sl}:TP=-6,"
+           f"afade=t=in:d=0.15,afade=t=out:st={DUR - 0.6:.2f}:d=0.6[m];[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]")
+else:
+    AIN = ['-i', wav]; AFC = '[1:a]apad,loudnorm=I=-15:TP=-1.5[a]'
+p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-'] + AIN +
+                     ['-filter_complex', AFC, '-map', '0:v', '-map', '[a]', '-shortest',
                       '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
 ONLY = os.environ.get('STILLS')
 if ONLY:
     for tt in [float(x) for x in ONLY.split(',')]: frame(tt).convert('RGB').save(f'/tmp/{J["id"]}_{tt:.1f}.jpg')
     p.kill(); sys.exit()
+SCN = sorted(set([0.0] + [T[k] for k in T]))
+def cam(t):   # cámara siempre en movimiento suave + golpe pequeño en cada marca
+    t0 = max([x for x in SCN if x <= t] or [0]); t1 = min([x for x in SCN if x > t] or [DUR]); u = (t - t0) / max(.1, t1 - t0)
+    k = SCN.index(t0)
+    pk = 1 + 0.03 * max(0, 1 - (t - t0) / 0.25) * (1 if k else 0)
+    return (1.0 + 0.04 * u) * pk, 12 * math.sin(t * 0.7) * (1 if k % 2 else -1), 9 * math.cos(t * 0.55)
 for i in range(int(DUR * FPS)):
-    p.stdin.write(frame(i / FPS).convert('RGB').tobytes())
+    t = i / FPS; a = np.array(frame(t).convert('RGB')); s_, dx, dy = cam(t)
+    M = np.float32([[s_, 0, (1 - s_) * W / 2 + dx], [0, s_, (1 - s_) * H / 2 + dy]])
+    p.stdin.write(cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).tobytes())
 p.stdin.close(); p.wait(); print('ok', OUT, round(DUR, 1), 's')
