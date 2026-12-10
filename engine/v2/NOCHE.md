@@ -72,6 +72,7 @@ Sale de los virales de Pol (150K/100K/93K/53K/38K, ver claude/analisis-virales-1
 ## WINNER 10 dic: "3 cupones de Hacoo" (21K visitas, 693 guardados en @codigos_hacoo_)
 - Motor: `engine/v2/lista3.py` (jobs/L1, L2). Gancho "3 cupones/códigos de Hacoo para …" con 3 huecos → solo se rellena el 01 (HACOO180) → "los otros dos no te hacen falta" → REQUISITOS (los que salen en la grabación: no vale en rebajados ni especiales, máx. 180 €, válido hasta agosto 2027) → prueba con la grabación real → "¿no te funciona? escríbeme por MD" → guárdalo.
 - Idea de Pol: decir siempre los requisitos y mandar al MD si no funciona (un comentario decía "no me funcionó ni uno").
+- Pol 10 dic: "enrollas mucho, lento, mucho texto, no es smooth" → guion ~20 s, frases cortas, 2 requisitos, speed 1.17, cámara siempre en movimiento (lista3 ya lo hace). Comprobar con mpdecimate que >80 % de frames son distintos.
 - No decir "el mejor": usar "el que más descuento da" (entre los 3).
 - Prioridad: 3–4 variantes al día en cuentas ES (gancho reescrito, mismo esquema). FR: mismo esquema con 120HACOO + fr120.mp4 (requisitos de su panel).
 

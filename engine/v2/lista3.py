@@ -210,7 +210,7 @@ def frame(t):
     paste(fr, SEO, W / 2, 1850, 1, 0.9)
     act = max([k for k, (s, e) in enumerate(WT) if s <= t] or [None]) if t < WT[-1][1] + 0.4 else None
     if act is not None:
-        chn = next(c for c in CH if act in c); im = caption(chn, act); paste(fr, im, W / 2, 1620)
+        chn = next(c for c in CH if act in c); im = caption(chn, act); u = (t - WT[act][0]) / 0.12; paste(fr, im, W / 2, 1620, 0.94 + 0.06 * eb(u) if u < 1 else 1)
     return fr
 
 ONLY = os.environ.get('STILLS')
@@ -220,5 +220,16 @@ if ONLY:
 p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav,
                       '-filter_complex', '[1:a]apad,loudnorm=I=-15:TP=-1.5[a]', '-map', '0:v', '-map', '[a]', '-shortest',
                       '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
-for i in range(int(DUR * FPS)): p.stdin.write(frame(i / FPS).convert('RGB').tobytes())
+SCN = sorted(v for k, v in T.items() if k in ('h', 'gd', 'i1', 'nf', 'rq', 'pr', 'res', 't9'))
+def cam(t):
+    t0 = max([x for x in SCN if x <= t] or [0]); t1 = min([x for x in SCN if x > t] or [DUR]); u = (t - t0) / max(.1, t1 - t0)
+    k = SCN.index(t0) if t0 in SCN else 0
+    pk = 1 + 0.035 * max(0, 1 - (t - t0) / 0.25) * (1 if k else 0)        # pequeño golpe al cambiar de escena
+    s_ = (1.0 + 0.045 * u) * pk; dx = 14 * math.sin(t * 0.7) * (1 if k % 2 else -1); dy = 10 * math.cos(t * 0.55)
+    return s_, dx, dy
+for i in range(int(DUR * FPS)):
+    t = i / FPS; a = np.array(frame(t).convert('RGB')); s_, dx, dy = cam(t)
+    M = np.float32([[s_, 0, (1 - s_) * W / 2 + dx], [0, s_, (1 - s_) * H / 2 + dy]])
+    a = cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    p.stdin.write(a.tobytes())
 p.stdin.close(); p.wait(); print('ok', OUT, round(DUR, 1), 's')
