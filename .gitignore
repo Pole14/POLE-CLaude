@@ -8,3 +8,4 @@ engine/v3/jobs/*.mp3
 engine/v3/jobs/*_tts.json
 engine/v3/jobs/*.log
 engine/v3/jobs/*_sheet.jpg
+engine/v3/jobs/*_ali.json
