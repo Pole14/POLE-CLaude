@@ -69,6 +69,15 @@ Sale de los virales de Pol (150K/100K/93K/53K/38K, ver claude/analisis-virales-1
 - `claude/test-winners.md` (Projects; léelo y reescríbelo entero): una fila por vídeo (fecha, hora, cuenta, formato, id, gancho, archivo) y luego sus visitas 24 h/48 h. Arriba, tabla "Ranking de formatos" y "Ranking de ganchos" y la lista de GANADORES.
 - SendUserMessage a Pol, máximo 5 líneas: cuántos vídeos y para qué cuentas, el formato y el gancho que van ganando con números, y lo que falta (p. ej. grabación FR).
 
+## Prioridades tras la revisión 18 (10 dic) — mandan sobre lo de arriba
+- Media general bajando (870 → 771 → 683). Los checkouts cortos de 10–14 s están saturados → **mínimo 20 s** (los ≥20 s rinden +34 %).
+- Formatos que ganan: **quiz "¿cuánto pago? A, B o C"** y **"el error que todos hacen / no pagues así"** (+10–15 %). Mézclalos con infog7 (grabación real): pregunta + 3 opciones al principio, la grabación responde.
+- **@chinahero01: 1 vídeo EN al día** (el EN "tutorial for discounts on hacoo this december" va por 5.148). Saca el texto y el código de ese post en Metricool y haz variantes en inglés (grabación EN de recs/, voz y texto en inglés). El otro, quiz o error en ES.
+- FR de mañana 08–10 h (mejor que la tarde). @desc.pole nunca a las 12 h.
+- @code.promo.hacoo solo tiene 120HACOO (su código más flojo): añade SE25 FR o POLE14 FR por la mañana.
+- @hacook1ng cae a 127–276: dale solo los formatos ganadores (quiz/error/EN no, es ES).
+- Desde el 11 dic no hay nada en @chinahero01, @reductionsxhacoo, @hacooesp, @pole14.codes y @hacook1ng: la tanda de esta noche tiene que cubrirlas a todas.
+
 ## Interactivos únicos (10 dic, Pol: "todos únicos y mejores")
 - NUEVO (10 dic tarde): usar `infog7.py` — el tecleo, el botón y el total salen de NUESTRA grabación (recorte casilla+totales), nada dibujado. Estilos: noche, limpio, amarillo, papel. Plantillas jobs/R1 (noche SE25), R2 (limpio SE25), R3 (amarillo HACOO180). Frases naturales y bien dichas, nada de frases hechas raras. infog6 queda obsoleto.
 - Motor: `engine/v2/infog6.py job.json out.mp4` (infog4 + `theme`: crema, azul, rosa, menta, lila).
