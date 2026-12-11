@@ -32,8 +32,8 @@ vf = (f"[0:v]setpts=PTS/{sp},scale={W}:-2:flags=lanczos,crop={W}:{H}:0:{OY},fps=
       f"[v0][2:v]overlay=enable='between(t,{a},{b})'[v1];[v1][3:v]overlay=enable='between(t,{c},{e})'[v2];"
       f"[v2][4:v]overlay=enable='gte(t,0)'[v]")
 song = J.get('song')
-dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', D + J['rec']])) / sp
-cmd = ['ffmpeg', '-v', 'error', '-y', '-i', D + J['rec'], '-ss', str(J.get('song_ss', 0)), '-i', D + '../../music/' + song,
+dur = min(J.get('len', 99), float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', D + J['rec']])) - J.get('ss', 0)) / sp
+cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', str(J.get('ss', 0)), '-t', str(J.get('len', 99)), '-i', D + J['rec'], '-ss', str(J.get('song_ss', 0)), '-i', D + '../../music/' + song,
        '-loop', '1', '-i', tmp + '/f.png', '-loop', '1', '-i', tmp + '/t.png', '-loop', '1', '-i', tmp + '/txt.png',
        '-filter_complex', vf + f";[1:a]loudnorm=I={J.get('song_lufs', -20)}:TP=-1.5,afade=t=out:st={dur - 0.6}:d=0.6[a]",
        '-map', '[v]', '-map', '[a]', '-t', f'{dur:.2f}', '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p',

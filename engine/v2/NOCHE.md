@@ -69,6 +69,10 @@ Sale de los virales de Pol (150K/100K/93K/53K/38K, ver claude/analisis-virales-1
 - `claude/test-winners.md` (Projects; léelo y reescríbelo entero): una fila por vídeo (fecha, hora, cuenta, formato, id, gancho, archivo) y luego sus visitas 24 h/48 h. Arriba, tabla "Ranking de formatos" y "Ranking de ganchos" y la lista de GANADORES.
 - SendUserMessage a Pol, máximo 5 líneas: cuántos vídeos y para qué cuentas, el formato y el gancho que van ganando con números, y lo que falta (p. ej. grabación FR).
 
+## CUESTIONARIO (Pol 11 dic): antes de cada tanda
+- Antes de fabricar una tanda, preguntar a Pol con un cuestionario (ganchos, códigos, música, cómo publicar). Si nadie responde (tarea nocturna sin Pol), no se programa nada: se le deja el cuestionario por mensaje y se espera.
+- Respuestas del 11 dic para el 12: ganchos precio antes→después / códigos del mes / antes de pagar; **solo SE25 en todo**; música que TikTok detecte como canción (carpeta music/, nunca _vetadas); publicar con **aviso al móvil** (autoPublish false).
+
 ## ORDEN DE POL 11 dic (manda sobre todo lo demás)
 - **@chinahero01: NO se sube nada más.** Fuera de la tanda.
 - **Resto de cuentas: 1 vídeo al día, contando lo ya programado.** Si una cuenta ya tiene uno ese día, no se añade nada.
