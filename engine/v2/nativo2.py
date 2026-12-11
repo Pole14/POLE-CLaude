@@ -28,9 +28,9 @@ def tts(text):
 def adur(p): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]))
 
 # ---- voz y línea de tiempo ----
-v_hook = tts(J['say_hook']); HOLD = adur(v_hook) + 0.15            # congelamos el primer frame mientras se dice el gancho
+v_hook = tts(J['say_hook']); HOLD = J.get('hold', 0.8); HOOK_END = 0.05 + adur(v_hook)   # solo un instante congelado; el gancho sigue mientras habla
 cap = cv2.VideoCapture(D + J['rec']); SFPS = cap.get(5); NREC = int(cap.get(7)); REC_LEN = NREC / SFPS
-voices = [(0.05, v_hook)]; tline = HOLD
+voices = [(0.05, v_hook)]; tline = HOOK_END + 0.05
 for st in J['stages']:
     if st.get('say'):
         p = tts(st['say']); t0 = max(HOLD + st['at'], tline); voices.append((t0, p)); tline = t0 + adur(p) + 0.05
@@ -47,7 +47,9 @@ def text_img(lines):
         if chk: im.alpha_composite(CHK, (int(x + f.getlength(t) + 10), int(y + 4)))
         y += lh
     return im
-PH = [(0.0, text_img(J['hook']))] + [(HOLD + s['at'], text_img(s['lines'])) for s in J['stages']]
+PH = [(0.0, text_img(J['hook']))]; _t = HOOK_END
+for s_ in J['stages']:
+    _t = max(HOLD + s_['at'], _t); PH.append((_t, text_img(s_['lines']))); _t += 0.8
 TY = J.get('text_y', 960)
 
 # ---- zooms (en tiempo de grabación) ----
