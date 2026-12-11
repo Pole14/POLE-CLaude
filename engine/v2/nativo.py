@@ -32,8 +32,25 @@ vf = (f"[0:v]setpts=PTS/{sp},scale={W}:-2:flags=lanczos,crop={W}:{H}:0:{OY},fps=
       f"[v0][2:v]overlay=enable='between(t,{a},{b})'[v1];[v1][3:v]overlay=enable='between(t,{c},{e})'[v2];"
       f"[v2][4:v]overlay=enable='gte(t,0)'[v]")
 song = J.get('song')
+VO = None
+if J.get('say'):
+    import urllib.request, base64
+    VO = D + J['id'] + '_vo.mp3'
+    if not os.path.exists(VO):
+        k = open(os.environ['EL_KEY_FILE']).read().strip()
+        body = json.dumps({"text": J['say'], "model_id": "eleven_multilingual_v2", "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.3, "speed": J.get('vspeed', 1.08)}}).encode()
+        r = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{J.get('voice', 'TX3LPaxmHKxFdv7VOQHJ')}", data=body, headers={'xi-api-key': k, 'Content-Type': 'application/json'})
+        open(VO, 'wb').write(urllib.request.urlopen(r).read())
 dur = min(J.get('len', 99), float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', D + J['rec']])) - J.get('ss', 0)) / sp
-cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', str(J.get('ss', 0)), '-t', str(J.get('len', 99)), '-i', D + J['rec'], '-ss', str(J.get('song_ss', 0)), '-i', D + '../../music/' + song,
+SONGIN = D + '../../music/' + song; SS = J.get('song_ss', 0)
+if VO:
+    mix = tmp + '/mix.wav'
+    run = lambda *c: subprocess.run(['ffmpeg', '-v', 'error', '-y', *c], check=True)
+    run('-ss', str(SS), '-t', f'{dur + 1:.2f}', '-i', SONGIN, '-af', f"loudnorm=I={J.get('song_lufs', -20)}:TP=-2", '-ar', '48000', '-ac', '2', tmp + '/m.wav')
+    run('-i', VO, '-af', 'loudnorm=I=-14:TP=-1.5,adelay=300:all=1', '-ar', '48000', '-ac', '2', tmp + '/v.wav')
+    run('-i', tmp + '/m.wav', '-i', tmp + '/v.wav', '-filter_complex', '[0:a][1:a]amix=inputs=2:normalize=0:duration=first[o]', '-map', '[o]', mix)
+    SONGIN = mix; SS = 0; J['song_lufs'] = -14.5
+cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', str(J.get('ss', 0)), '-t', str(J.get('len', 99)), '-i', D + J['rec'], '-ss', str(SS), '-i', SONGIN,
        '-loop', '1', '-i', tmp + '/f.png', '-loop', '1', '-i', tmp + '/t.png', '-loop', '1', '-i', tmp + '/txt.png',
        '-filter_complex', vf + f";[1:a]loudnorm=I={J.get('song_lufs', -20)}:TP=-1.5,afade=t=out:st={dur - 0.6}:d=0.6[a]",
        '-map', '[v]', '-map', '[a]', '-t', f'{dur:.2f}', '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p',
