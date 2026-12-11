@@ -69,6 +69,11 @@ Sale de los virales de Pol (150K/100K/93K/53K/38K, ver claude/analisis-virales-1
 - `claude/test-winners.md` (Projects; léelo y reescríbelo entero): una fila por vídeo (fecha, hora, cuenta, formato, id, gancho, archivo) y luego sus visitas 24 h/48 h. Arriba, tabla "Ranking de formatos" y "Ranking de ganchos" y la lista de GANADORES.
 - SendUserMessage a Pol, máximo 5 líneas: cuántos vídeos y para qué cuentas, el formato y el gancho que van ganando con números, y lo que falta (p. ej. grabación FR).
 
+## ORDEN DE POL 11 dic (manda sobre todo lo demás)
+- **@chinahero01: NO se sube nada más.** Fuera de la tanda.
+- **Resto de cuentas: 1 vídeo al día, contando lo ya programado.** Si una cuenta ya tiene uno ese día, no se añade nada.
+- Calidad antes que cantidad: solo formatos ganadores (lista "3 cupones" con requisitos, interactivo con grabación real), ~20 s, fluido, sin relleno. Si un vídeo no está a la altura, no se sube.
+
 ## WINNER 10 dic: "3 cupones de Hacoo" (21K visitas, 693 guardados en @codigos_hacoo_)
 - Motor: `engine/v2/lista3.py` (jobs/L1, L2). Gancho "3 cupones/códigos de Hacoo para …" con 3 huecos → solo se rellena el 01 (HACOO180) → "los otros dos no te hacen falta" → REQUISITOS (los que salen en la grabación: no vale en rebajados ni especiales, máx. 180 €, válido hasta agosto 2027) → prueba con la grabación real → "¿no te funciona? escríbeme por MD" → guárdalo.
 - Idea de Pol: decir siempre los requisitos y mandar al MD si no funciona (un comentario decía "no me funcionó ni uno").
