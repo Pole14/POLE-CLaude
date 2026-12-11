@@ -72,7 +72,7 @@ Sale de los virales de Pol (150K/100K/93K/53K/38K, ver claude/analisis-virales-1
 ## ORDEN DE POL 11 dic (manda sobre todo lo demás)
 - **@chinahero01: NO se sube nada más.** Fuera de la tanda.
 - **Resto de cuentas: 1 vídeo al día, contando lo ya programado.** Si una cuenta ya tiene uno ese día, no se añade nada.
-- Calidad antes que cantidad: solo formatos ganadores (lista "3 cupones" con requisitos, interactivo con grabación real), ~20 s, fluido, sin relleno. Si un vídeo no está a la altura, no se sube.
+- Pol 11 dic: lo diseñado (infog, lista3, interactivos) es "slop". Lo que funciona a la competencia (@ceo_d_hko, @hacoo_descuentos): grabación del checkout a pantalla completa, 1 texto blanco con contorno en el centro, y ya. **Formato por defecto: `engine/v2/nativo.py`** (jobs/N1 HACOO180, N2 SE25). Cambia solo el texto (gancho distinto cada día), la canción y la grabación. Si un vídeo no está a la altura, no se sube.
 
 ## WINNER 10 dic: "3 cupones de Hacoo" (21K visitas, 693 guardados en @codigos_hacoo_)
 - Motor: `engine/v2/lista3.py` (jobs/L1, L2). Gancho "3 cupones/códigos de Hacoo para …" con 3 huecos → solo se rellena el 01 (HACOO180) → "los otros dos no te hacen falta" → REQUISITOS (los que salen en la grabación: no vale en rebajados ni especiales, máx. 180 €, válido hasta agosto 2027) → prueba con la grabación real → "¿no te funciona? escríbeme por MD" → guárdalo.
