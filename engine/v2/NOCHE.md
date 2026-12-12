@@ -70,6 +70,7 @@ Sale de los virales de Pol (150K/100K/93K/53K/38K, ver claude/analisis-virales-1
 - SendUserMessage a Pol, máximo 5 líneas: cuántos vídeos y para qué cuentas, el formato y el gancho que van ganando con números, y lo que falta (p. ej. grabación FR).
 
 ## CUESTIONARIO (Pol 11 dic): antes de cada tanda
+- Pol 12 dic: **la canción la pone él** en TikTok → vídeos solo con voz, sin música (nativo2 con song=null).
 - Antes de fabricar una tanda, preguntar a Pol con un cuestionario (ganchos, códigos, música, cómo publicar). Si nadie responde (tarea nocturna sin Pol), no se programa nada: se le deja el cuestionario por mensaje y se espera.
 - Respuestas del 11 dic para el 12: ganchos precio antes→después / códigos del mes / antes de pagar; **solo SE25 en todo**; música que TikTok detecte como canción (carpeta music/, nunca _vetadas); publicar con **aviso al móvil** (autoPublish false).
 

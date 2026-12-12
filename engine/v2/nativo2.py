@@ -78,7 +78,9 @@ BOXES = [(HOLD + b['t'][0], HOLD + b['t'][1], box_img(b['box'])) for b in J.get(
 
 # ---- audio: música + voces (pasos simples, sin loudnorm dentro de amix) ----
 run = lambda *c: subprocess.run(['ffmpeg', '-v', 'error', '-y', *c], check=True)
-run('-ss', str(J.get('song_ss', 0)), '-t', f'{DUR + 1:.2f}', '-i', D + '../../music/' + J['song'], '-af', f"loudnorm=I={J.get('song_lufs', -23)}:TP=-2,afade=t=out:st={DUR - 0.7:.2f}:d=0.7", '-ar', '48000', '-ac', '2', tmp + '/m.wav')
+if not J.get('song'):   # sin música: Pol pone la canción en TikTok
+    run('-f', 'lavfi', '-t', f'{DUR + 1:.2f}', '-i', 'anullsrc=r=48000:cl=stereo', tmp + '/m.wav')
+else: run('-ss', str(J.get('song_ss', 0)), '-t', f'{DUR + 1:.2f}', '-i', D + '../../music/' + J['song'], '-af', f"loudnorm=I={J.get('song_lufs', -23)}:TP=-2,afade=t=out:st={DUR - 0.7:.2f}:d=0.7", '-ar', '48000', '-ac', '2', tmp + '/m.wav')
 ins = ['-i', tmp + '/m.wav']; fl = []
 for k, (t0, p) in enumerate(voices):
     run('-i', p, '-af', 'loudnorm=I=-14:TP=-1.5', '-ar', '48000', '-ac', '2', f'{tmp}/v{k}.wav')
