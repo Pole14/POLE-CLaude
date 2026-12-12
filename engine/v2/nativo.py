@@ -42,7 +42,9 @@ if J.get('say'):
         r = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{J.get('voice', 'TX3LPaxmHKxFdv7VOQHJ')}", data=body, headers={'xi-api-key': k, 'Content-Type': 'application/json'})
         open(VO, 'wb').write(urllib.request.urlopen(r).read())
 dur = min(J.get('len', 99), float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', D + J['rec']])) - J.get('ss', 0)) / sp
-SONGIN = D + '../../music/' + song; SS = J.get('song_ss', 0)
+SONGIN = (D + '../../music/' + song) if song else None; SS = J.get('song_ss', 0)
+if not song:
+    SONGIN = tmp + '/sil.wav'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-t', '40', '-i', 'anullsrc=r=48000:cl=stereo', SONGIN], check=True)
 if VO:
     mix = tmp + '/mix.wav'
     run = lambda *c: subprocess.run(['ffmpeg', '-v', 'error', '-y', *c], check=True)
@@ -52,7 +54,7 @@ if VO:
     SONGIN = mix; SS = 0; J['song_lufs'] = -14.5
 cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', str(J.get('ss', 0)), '-t', str(J.get('len', 99)), '-i', D + J['rec'], '-ss', str(SS), '-i', SONGIN,
        '-loop', '1', '-i', tmp + '/f.png', '-loop', '1', '-i', tmp + '/t.png', '-loop', '1', '-i', tmp + '/txt.png',
-       '-filter_complex', vf + f";[1:a]loudnorm=I={J.get('song_lufs', -20)}:TP=-1.5,afade=t=out:st={dur - 0.6}:d=0.6[a]",
+       '-filter_complex', vf + (f";[1:a]loudnorm=I={J.get('song_lufs', -20)}:TP=-1.5,afade=t=out:st={dur - 0.6}:d=0.6[a]" if song else ";[1:a]anull[a]"),
        '-map', '[v]', '-map', '[a]', '-t', f'{dur:.2f}', '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p',
        '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', OUT]
 subprocess.run(cmd, check=True); print('ok', OUT, round(dur, 1))
