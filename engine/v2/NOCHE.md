@@ -12,7 +12,7 @@ Objetivo de Pol: máximas ventas en diciembre. Cada noche fabricas y programas e
 
 ## Cuentas (getBrandSettings; cualquier marca TikTok nueva también)
 ES (grabación se25.mp4): @hacoocupones 7801775, @90hacoo14 7802274, @hacook1ng 8031213, @chinahero01 8634780, @hacooesp 8634824, @pole14.codes 8634834.
-FR (grabación fr_se25.mp4: £36.15 → £27.11, livraison £0.00; plantillas jobs/navidad_fr.json y jobs/error_fr.json; tutorial y adivina con `mk.py ... fr`; los 4 formatos): @code.promo.hacoo 7801996, @desc.pole 7968754, @reductionsxhacoo 8634819. FR va mejor por la mañana (07:30–10:00) y por la tarde 18:00–20:30.
+FR (OJO 13 dic: fr_se25.mp4 y fr_se25_clean.mp4 NO enseñan £27.11, el total se queda en £36.15 y sale el popup "LIVRAISON OFFERTE + 25 %": nada de precios en FR hasta tener grabación nueva; grabación fr_se25.mp4, livraison £0.00; plantillas jobs/navidad_fr.json y jobs/error_fr.json; tutorial y adivina con `mk.py ... fr`; los 4 formatos): @code.promo.hacoo 7801996, @desc.pole 7968754, @reductionsxhacoo 8634819. FR va mejor por la mañana (07:30–10:00) y por la tarde 18:00–20:30.
 @codigos_hacoo_ (marca 8634717 "Codigos_hacoo"; Pol conecta su TikTok el 7-8 dic). Es LA CUENTA FUERTE de Pol: aquí solo van WINNERS.
   - Cuando tenga TikTok en getBrandSettings: 2/día (mañana y tarde, ES).
   - Cada vídeo = el formato con mejor mediana normalizada + el gancho ganador reescrito (nunca un mp4 ya subido en otra cuenta; fabrica uno nuevo).
