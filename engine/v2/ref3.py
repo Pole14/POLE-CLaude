@@ -35,6 +35,9 @@ for w in words:
     s = st[i]; i += len(w); WT.append((s, en[min(i - 1, len(en) - 1)]))
 DUR = WT[-1][1] + J.get("tail", 2.2)
 T = {m: (WT[i][0] if i < len(WT) else DUR) for m, i in marks.items()}
+NOPROOF = bool(J.get('noproof'))
+if NOPROOF:
+    for k_ in ('pr', 'tk', 't6', 'res'): T.setdefault(k_, T['t9'])
 
 # ---------- grabación real ----------
 CY0, CY1 = J.get('crop', [600, 1230]); CWD = J.get('cwd', 980); SC = CWD / 1180; CHD = int((CY1 - CY0) * SC)
@@ -44,7 +47,7 @@ def src_t(t):
     if t < T['t6']: a, b = MAP['type']; return a + (b - a) * min(1, (t - T['tk']) / max(.05, T['t6'] - T['tk']))
     if t < T['res']: a, b = MAP['tap']; return a + (b - a) * min(1, (t - T['t6']) / max(.05, T['res'] - T['t6']))
     a, b = MAP['after']; return min(b, a + (t - T['res']))
-need = sorted({int(src_t(k / FPS) * 60) for k in range(int(T['pr'] * FPS) - 30, int(DUR * FPS))})
+need = [0] if NOPROOF else sorted({int(src_t(k / FPS) * 60) for k in range(int(T['pr'] * FPS) - 30, int(DUR * FPS))})
 cap = cv2.VideoCapture(D + J['rec']); CACHE = {}; idx = 0; want = set(need)
 while True:
     ok, f = cap.read()
@@ -203,7 +206,7 @@ def frame(t):
                     im_ = Image.new('RGBA', (SLOT_W + 10, SLOT_H + 10), (0, 0, 0, 0)); di = ImageDraw.Draw(im_)
                     dashed(di, 0, 0, SLOT_W, SLOT_H, GREY, sides='tlr' if n < 2 else 'tblr'); im_.alpha_composite(slot_empty(n + 1), (0, 0))
                     paste(fr, im_, x, y + SLOT_H / 2, 1, fade, anchor='l')
-        if t >= pr:
+        if t >= pr and not NOPROOF:
             u3 = eb((t - pr - 0.1) / 0.45); ph = phone(t)
             paste(fr, ph, W / 2, 400 + ph.height / 2 + 200 * (1 - u3), 1, min(1, u3 * 1.4))
             py = 400 + ph.height - 150
