@@ -71,9 +71,10 @@ Sale de los virales de Pol (150K/100K/93K/53K/38K, ver claude/analisis-virales-1
 
 ## REPARTO DE CUENTAS (Pol 12 dic) — manda sobre todo
 - **Pol sube él mismo en @reductionsxhacoo, @codigos_hacoo_ y @chinahero01. Yo NO programo nada ahí.**
+- **Pol 14 dic: en @pole14.codes NO se sube nada más.**
 - Pol 13 dic: las de su iPhone 15 las sube él; **las mías las subo yo con autoPublish (publicación automática)**. Formato aprobado: `nativo.py` (checkout a pantalla completa + gancho SEO en el medio + **voz leyendo el gancho**, sin música). Jobs E1–E5 / F1–F2 / C_ES / C_FR.
 - Pol 13 dic: **UN solo texto, nada más**: sin recuadros rojos ni señalar nada (t_field/t_total fuera), y la voz **nunca deletrea el código ni dice "code promo…"**: solo una frase natural con el precio/descuento.
-- Mías: @hacoocupones, @90hacoo14, @hacook1ng, @hacooesp, @pole14.codes, @code.promo.hacoo, @desc.pole.
+- Mías: @hacoocupones, @90hacoo14, @hacook1ng, @hacooesp, @code.promo.hacoo, @desc.pole.
 - Pol 12 dic: "te estás cargando las cuentas con slop". La granja vieja (120HACOO, creada el 3 dic) quedó en borrador. No se programa nada nuevo hasta que Pol dé el OK a un formato que iguale las referencias (timings, letra, calidad).
 
 ## CUESTIONARIO (Pol 11 dic): antes de cada tanda
