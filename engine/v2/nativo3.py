@@ -122,10 +122,20 @@ def overlay(fr, im, cx, cy, sc=1.0, alpha=1.0):
 p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', tmp + '/a.wav',
                       '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '320k', '-shortest', OUT], stdin=subprocess.PIPE)
 BLUR0 = None
+MODE = J.get('intro_mode', 'search')
+TXI = [(0, INTRO, text_img(s['lines'], s.get('size', 70)), s.get('y', 960)) for s in J.get('intro_texts', [])]
 for n in range(int(DUR * FPS)):
     t = n / FPS
     if t < INTRO:
         if BLUR0 is None: BLUR0 = cv2.GaussianBlur(rec_frame(RS), (0, 0), 22)
+        if MODE == 'result':                       # apertura con el resultado (grabación en vivo desde open_at) y corte al inicio
+            fr = rec_frame(J['open_at'] + t).copy(); z, cx, cy = J['open_zoom'][0], *to_out(*J['open_zoom'][1:])
+            z = z + 0.03 * t / INTRO
+            M = np.float32([[z, 0, W / 2 - z * cx], [0, z, H / 2 - z * cy]]); M[0, 2] = min(0, max(W - z * W, M[0, 2])); M[1, 2] = min(0, max(H - z * H, M[1, 2]))
+            fr = cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+            for a, b, im, ty in TXI:
+                u = min(1, t / 0.2); overlay(fr, im, W / 2, ty, 0.85 + 0.15 * ease(u), min(1, u * 3))
+            p.stdin.write(fr.tobytes()); continue
         fr = (BLUR0 * 0.62).astype(np.uint8)
         u = min(1, t / 0.18); overlay(fr, search_bar(t), W / 2, 560, 0.92 + 0.08 * u, u)
         if t > INTRO - 0.12: fr = cv2.addWeighted(fr, max(0, (INTRO - t) / 0.12), rec_frame(RS), 1 - max(0, (INTRO - t) / 0.12), 0)
