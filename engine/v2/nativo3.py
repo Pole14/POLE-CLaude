@@ -25,7 +25,7 @@ def tts(text):
         k = open(os.environ['EL_KEY_FILE']).read().strip()
         body = json.dumps({"text": text, "model_id": "eleven_multilingual_v2", "voice_settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.35, "speed": J.get('vspeed', 1.06)}}).encode()
         r = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{J.get('voice', 'TX3LPaxmHKxFdv7VOQHJ')}", data=body, headers={'xi-api-key': k, 'Content-Type': 'application/json'})
-        open(p, 'wb').write(urllib.request.urlopen(r).read())
+        data = urllib.request.urlopen(r).read(); open(p, 'wb').write(data)
     return p
 
 # ---------- tiempos ----------
