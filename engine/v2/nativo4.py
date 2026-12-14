@@ -47,7 +47,7 @@ DUR = max(DUR, tl + 0.5)
 # ---------- texto enriquecido: *acento* (amarillo con brillo), ~tachado~, ✅ al final ----------
 import re
 ACC = tuple(J.get('accent', [255, 214, 10]))
-def rich(text, size, maxw=W - 70):
+def rich(text, size, maxw=880):
     chk = text.endswith('✅'); t = text.rstrip('✅ ').rstrip()
     toks = [(m[1:-1], m[0]) if m[0] in '*~' else (m, '') for m in re.findall(r'\*[^*]+\*|~[^~]+~|[^*~]+', t)]
     sz = size
@@ -116,20 +116,23 @@ fl.append('[0:a]' + ''.join(f'[d{k}]' for k in range(len(voices))) + f'amix=inpu
 run(*ins, '-filter_complex', ';'.join(fl), '-map', '[o]', '-t', f'{DUR:.2f}', tmp + '/a.wav')
 
 # ---------- vídeo ----------
-frames = {}
-def rec_frame(rt):
-    i = max(0, min(NREC - 1, int(round(rt * SFPS))))
-    while len(frames) <= i:
-        ok, f = cap.read(); n = len(frames)
-        if not ok: frames[n] = frames[n - 1]; continue
-        for a, b, (x0, y0, x1, y1) in BLUR:
-            if a <= n / SFPS <= b: f[y0:y1, x0:x1] = cv2.GaussianBlur(f[y0:y1, x0:x1], (0, 0), 28)
-        sc = cv2.resize(f, (W, int(f.shape[0] * W / f.shape[1])), interpolation=cv2.INTER_AREA)[OY:OY + H]
-        frames[n] = cv2.imencode('.jpg', sc, [cv2.IMWRITE_JPEG_QUALITY, 96])[1]
-    return cv2.imdecode(frames[i], 1)
-def warp(fr, z, cx, cy):
-    M = np.float32([[z, 0, W / 2 - z * cx], [0, z, H / 2 - z * cy]]); M[0, 2] = min(0, max(W - z * W, M[0, 2])); M[1, 2] = min(0, max(H - z * H, M[1, 2]))
-    return cv2.warpAffine(fr, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+class Src:   # lectura secuencial a resolución completa (sin caché JPEG ni doble reescalado)
+    def __init__(s): s.c = cv2.VideoCapture(D + J['rec']); s.n = -1; s.f = None
+    def get(s, rt):
+        i = max(0, min(NREC - 1, int(round(rt * SFPS))))
+        if i < s.n: s.c.set(cv2.CAP_PROP_POS_FRAMES, i); s.n = i - 1
+        while s.n < i:
+            ok, f = s.c.read(); s.n += 1
+            if not ok: break
+            for a, b, (x0, y0, x1, y1) in BLUR:
+                if a <= s.n / SFPS <= b: f[y0:y1, x0:x1] = cv2.GaussianBlur(f[y0:y1, x0:x1], (0, 0), 28)
+            s.f = f
+        return s.f
+SH, SM = Src(), Src()
+def warp(src, z, cx, cy):   # fuente 1180x2556 -> salida 1080x1920 en un solo remuestreo
+    tx = min(0, max(W - z * W, W / 2 - z * cx)); ty = min(0, max(H - z * H, H / 2 - z * cy))
+    M = np.float32([[z * S, 0, tx], [0, z * S, ty - z * OY]])
+    return cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
 def overlay(fr, im, cx, cy, sc=1.0, alpha=1.0):
     if sc != 1: im = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.BICUBIC)
     a = np.array(im); al = a[:, :, 3:4] / 255.0 * alpha
@@ -139,19 +142,19 @@ def overlay(fr, im, cx, cy, sc=1.0, alpha=1.0):
     sub = a[ys - y0:ye - y0, xs - x0:xe - x0]; sal = al[ys - y0:ye - y0, xs - x0:xe - x0]
     fr[ys:ye, xs:xe] = (fr[ys:ye, xs:xe] * (1 - sal) + sub[:, :, 2::-1] * sal).astype(np.uint8)
 p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', tmp + '/a.wav',
-                      '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '320k', '-shortest', OUT], stdin=subprocess.PIPE)
+                      '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-b:v', '16M', '-minrate', '12M', '-maxrate', '20M', '-bufsize', '24M', '-g', '120', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '320k', '-shortest', OUT], stdin=subprocess.PIPE)
 for n in range(int(DUR * FPS)):
     t = n / FPS
     if t < INTRO:   # gancho: resultado real en vivo, oscurecido, con título grande que entra línea a línea
-        z0, cx0, cy0 = HK['open_zoom']; z = z0 + 0.06 * t / INTRO
-        fr = warp(rec_frame(HK['open_at'] + t).copy(), z, *to_out(cx0, cy0))
+        z0, cx0, cy0 = HK['open_zoom']; z = z0 + 0.03 * t / INTRO
+        fr = warp(SH.get(HK['open_at'] + t), z, *to_out(cx0, cy0))
         fr = (fr * (1 - HK.get('dim', 0.5))).astype(np.uint8)
         for t0, im, y in HKL:
             if t >= t0: u = (t - t0) / 0.22; overlay(fr, im, W / 2, y, pop(u), min(1, u * 3))
         if t > INTRO - 0.1:   # corte con flash corto
             k = (t - (INTRO - 0.1)) / 0.1; fr = cv2.addWeighted(fr, 1 - k * 0.6, np.full_like(fr, 255), k * 0.6, 0)
     else:
-        fr = warp(rec_frame(min(RE, rec_t(t))).copy(), *cam(t))
+        fr = warp(SM.get(min(RE, rec_t(t))), *cam(t))
         if t < INTRO + 0.12: k = 1 - (t - INTRO) / 0.12; fr = cv2.addWeighted(fr, 1 - k * 0.6, np.full_like(fr, 255), k * 0.6, 0)
         for a, b, pos in CAPS:
             if a <= t < b:
