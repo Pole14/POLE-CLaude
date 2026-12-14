@@ -69,7 +69,8 @@ Sale de los virales de Pol (150K/100K/93K/53K/38K, ver claude/analisis-virales-1
 - `claude/test-winners.md` (Projects; léelo y reescríbelo entero): una fila por vídeo (fecha, hora, cuenta, formato, id, gancho, archivo) y luego sus visitas 24 h/48 h. Arriba, tabla "Ranking de formatos" y "Ranking de ganchos" y la lista de GANADORES.
 - SendUserMessage a Pol, máximo 5 líneas: cuántos vídeos y para qué cuentas, el formato y el gancho que van ganando con números, y lo que falta (p. ej. grabación FR).
 
-## REPARTO DE CUENTAS (Pol 12 dic) — manda sobre todo
+## REPARTO DE CUENTAS (Pol 12 dic)
+Pol 14 dic: la TANDA DE TARDE de TODAS las cuentas de Metricool la sube él; yo solo le paso los vídeos (no programar tarde con autoPublish). — manda sobre todo
 - **Pol sube él mismo en @reductionsxhacoo, @codigos_hacoo_ y @chinahero01. Yo NO programo nada ahí.**
 - **Pol 14 dic: en @pole14.codes y @hacoocodesdto NO se sube nada más.**
 - Pol 13 dic: las de su iPhone 15 las sube él; **las mías las subo yo con autoPublish (publicación automática)**. Formato aprobado: `nativo.py` (checkout a pantalla completa + gancho SEO en el medio + **voz leyendo el gancho**, sin música). Jobs E1–E5 / F1–F2 / C_ES / C_FR.
