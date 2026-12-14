@@ -70,6 +70,7 @@ Sale de los virales de Pol (150K/100K/93K/53K/38K, ver claude/analisis-virales-1
 - SendUserMessage a Pol, máximo 5 líneas: cuántos vídeos y para qué cuentas, el formato y el gancho que van ganando con números, y lo que falta (p. ej. grabación FR).
 
 ## REPARTO DE CUENTAS (Pol 12 dic)
+Pol 14 dic (17:06): UNA SEMANA SIN SUBIR NADA en ninguna cuenta (él sube todo con música). Tanda nocturna desactivada y todo lo programado en borrador. Solo pasarle vídeos en máxima calidad.
 Pol 14 dic: la TANDA DE TARDE de TODAS las cuentas de Metricool la sube él; yo solo le paso los vídeos (no programar tarde con autoPublish). — manda sobre todo
 - **Pol sube él mismo en @reductionsxhacoo, @codigos_hacoo_ y @chinahero01. Yo NO programo nada ahí.**
 - **Pol 14 dic: en @pole14.codes y @hacoocodesdto NO se sube nada más.**
