@@ -93,7 +93,8 @@ SEO = rich(J['seo'], 40) if J.get('seo') else None
 # ---------- cámara (keyframes en s de grabación) ----------
 S = W / 1180; OY = J.get('crop_y', 150)
 def to_out(x, y): return x * S, y * S - OY
-KF = [(0.0, 1.0, W / 2, H / 2)] + [(out_t(k['at']), k['z'], *to_out(k['cx'], k['cy'])) for k in J.get('zooms', [])]
+FY = J.get('focus_y', H / 2)
+KF = [(0.0, 1.0, W / 2, H / 2, FY)] + [(out_t(k['at']), k['z'], *to_out(k['cx'], k['cy']), k.get('fy', FY)) for k in J.get('zooms', [])]
 def ease(u): u = max(0, min(1, u)); return u * u * u * (u * (u * 6 - 15) + 10)
 def cam(t):
     prev = KF[0]
@@ -102,8 +103,8 @@ def cam(t):
         prev = k
     nxt = next((k for k in KF if k[0] > prev[0]), None); dur = J.get('zoom_dur', 0.55)
     if nxt and t > nxt[0] - dur:
-        u = ease((t - nxt[0] + dur) / dur); return [prev[i] + (nxt[i] - prev[i]) * u for i in (1, 2, 3)]
-    return prev[1], prev[2], prev[3]
+        u = ease((t - nxt[0] + dur) / dur); return [prev[i] + (nxt[i] - prev[i]) * u for i in (1, 2, 3, 4)]
+    return prev[1], prev[2], prev[3], prev[4]
 BLUR = [(b['t'][0], b['t'][1], b['box']) for b in J.get('blur', [])]
 
 # ---------- audio ----------
@@ -129,8 +130,9 @@ class Src:   # lectura secuencial a resolución completa (sin caché JPEG ni dob
             s.f = f
         return s.f
 SH, SM = Src(), Src()
-def warp(src, z, cx, cy):   # fuente 1180x2556 -> salida 1080x1920 en un solo remuestreo
-    tx = min(0, max(W - z * W, W / 2 - z * cx)); ty = min(0, max(H - z * H, H / 2 - z * cy))
+def warp(src, z, cx, cy, fy=None):
+    fy = FY if fy is None else fy   # fuente 1180x2556 -> salida 1080x1920 en un solo remuestreo
+    tx = min(0, max(W - z * W, W / 2 - z * cx)); ty = min(0, max(H - z * H, fy - z * cy))
     M = np.float32([[z * S, 0, tx], [0, z * S, ty - z * OY]])
     return cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
 def overlay(fr, im, cx, cy, sc=1.0, alpha=1.0):
