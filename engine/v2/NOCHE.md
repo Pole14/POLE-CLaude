@@ -11,7 +11,7 @@ Objetivo de Pol: máximas ventas en diciembre. Cada noche fabricas y programas e
 - Sin SFX inventados. Voz ElevenLabs (clave: ver Preparar).
 
 ## Cuentas (getBrandSettings; cualquier marca TikTok nueva también)
-ES (grabación se25.mp4): @hacoocupones 7801775, @90hacoo14 7802274, @hacook1ng 8031213, @chinahero01 8634780, @hacooesp 8634824, @pole14.codes 8634834.
+ES (grabación se25.mp4): @hacoocupones 7801775, @90hacoo14 7802274, @hacook1ng 8031213, @hacooesp 8634824. (@chinahero01 y @pole14.codes: NO, ver reparto)
 FR (OJO 13 dic: fr_se25.mp4 y fr_se25_clean.mp4 NO enseñan £27.11, el total se queda en £36.15 y sale el popup "LIVRAISON OFFERTE + 25 %": nada de precios en FR hasta tener grabación nueva; grabación fr_se25.mp4, livraison £0.00; plantillas jobs/navidad_fr.json y jobs/error_fr.json; tutorial y adivina con `mk.py ... fr`; los 4 formatos): @code.promo.hacoo 7801996, @desc.pole 7968754, @reductionsxhacoo 8634819. FR va mejor por la mañana (07:30–10:00) y por la tarde 18:00–20:30.
 @codigos_hacoo_ (marca 8634717 "Codigos_hacoo"; Pol conecta su TikTok el 7-8 dic). Es LA CUENTA FUERTE de Pol: aquí solo van WINNERS.
   - Cuando tenga TikTok en getBrandSettings: 2/día (mañana y tarde, ES).
@@ -101,7 +101,6 @@ Sale de los virales de Pol (150K/100K/93K/53K/38K, ver claude/analisis-virales-1
 - FR de mañana 08–10 h (mejor que la tarde). @desc.pole nunca a las 12 h.
 - @code.promo.hacoo solo tiene 120HACOO (su código más flojo): añade SE25 FR o POLE14 FR por la mañana.
 - @hacook1ng cae a 127–276: dale solo los formatos ganadores (quiz/error/EN no, es ES).
-- Desde el 11 dic no hay nada en @chinahero01, @reductionsxhacoo, @hacooesp, @pole14.codes y @hacook1ng: la tanda de esta noche tiene que cubrirlas a todas.
 
 ## Interactivos únicos (10 dic, Pol: "todos únicos y mejores")
 - NUEVO (10 dic tarde): usar `infog7.py` — el tecleo, el botón y el total salen de NUESTRA grabación (recorte casilla+totales), nada dibujado. Estilos: noche, limpio, amarillo, papel. Plantillas jobs/R1 (noche SE25), R2 (limpio SE25), R3 (amarillo HACOO180). Frases naturales y bien dichas, nada de frases hechas raras. infog6 queda obsoleto.
