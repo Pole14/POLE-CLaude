@@ -71,6 +71,81 @@ def rich(text, size, maxw=880):
     glow = glow.filter(ImageFilter.GaussianBlur(14)); ga = np.array(glow); ga[:, :, 3] = (ga[:, :, 3] * 0.75).astype(np.uint8)
     out = Image.fromarray(ga); out.alpha_composite(im); return out
 
+
+# ---------- estilos de texto (15 dic: variedad viral) ----------
+FDIR = '/home/claude/pole-claude/fonts/'
+STYLE = J.get('style', 'stroke')
+SFONT = {'box_white': FDIR + 'tiktoksans_static/tiktok-sans-latin-700-normal.ttf', 'box_black': FDIR + 'tiktoksans_static/tiktok-sans-latin-700-normal.ttf',
+         'hormozi': FDIR + 'Montserrat-900.ttf', 'serif': FDIR + 'InstrumentSerif-Italic.ttf', 'comic': FDIR + 'LuckiestGuy-Regular.ttf'}
+def styled(text, size, style=None, maxw=900):
+    style = style or STYLE
+    if style == 'stroke': return rich(text, size, maxw)
+    chk = text.endswith('✅'); t = text.rstrip('✅ ').rstrip()
+    if style in ('hormozi', 'comic'): t = t.upper()
+    toks = [(m[1:-1], m[0]) if m[0] in '*~' else (m, '') for m in re.findall(r'\*[^*]+\*|~[^~]+~|[^*~]+', t)]
+    sz = int(size * (1.25 if style == 'serif' else 1.0)); box = style.startswith('box')
+    while True:
+        f = ImageFont.truetype(SFONT[style], sz); cw = int(sz * 0.85) if chk else 0
+        tw = sum(f.getlength(a) for a, _ in toks) + (cw + 12 if chk else 0); padx = int(sz * 0.38) if box else 0
+        if tw + 2 * padx <= maxw or sz < 30: break
+        sz -= 3
+    pad = 40; asc, desc = f.getmetrics(); th = asc + desc; h = th + 2 * pad + (int(sz * 0.3) if box else 0)
+    im = Image.new('RGBA', (int(tw) + 2 * pad + 2 * padx, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    x = pad + padx; y = pad + (int(sz * 0.15) if box else 0)
+    if box:
+        bg = (255, 255, 255, 255) if style == 'box_white' else (0, 0, 0, 215)
+        if style == 'box_white': ImageDraw.Draw(im).rounded_rectangle((pad + 4, pad + 10, im.width - pad + 4, im.height - pad + 10), radius=int(sz * 0.28), fill=(0, 0, 0, 110)); im = im.filter(ImageFilter.GaussianBlur(10)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle((pad, pad, im.width - pad, im.height - pad), radius=int(sz * 0.28), fill=bg)
+        base = (0, 0, 0) if style == 'box_white' else (255, 255, 255); acc = (254, 44, 85) if style == 'box_white' else (255, 214, 10)
+    elif style == 'hormozi': base = (255, 255, 255); acc = ACC
+    elif style == 'serif': base = (255, 255, 255); acc = (255, 236, 160)
+    else: base = (255, 221, 0); acc = (255, 255, 255)
+    sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
+    for a, k in toks:
+        col = acc if k == '*' else base
+        if style == 'hormozi':
+            sd.text((x + 6, y + 8), a, font=f, fill=(0, 0, 0, 200)); d.text((x, y), a, font=f, fill=col, stroke_width=max(5, sz // 9), stroke_fill='black')
+        elif style == 'comic':
+            sd.text((x + 7, y + 9), a, font=f, fill=(0, 0, 0, 230), stroke_width=max(5, sz // 9), stroke_fill=(0, 0, 0, 230)); d.text((x, y), a, font=f, fill=col, stroke_width=max(5, sz // 9), stroke_fill='black')
+        elif style == 'serif':
+            sd.text((x, y + 3), a, font=f, fill=(0, 0, 0, 230)); d.text((x, y), a, font=f, fill=col)
+        else: d.text((x, y), a, font=f, fill=col)
+        if k == '~':
+            bb = d.textbbox((x, y), a, font=f); my = (bb[1] + bb[3]) // 2; lw = max(6, sz // 11)
+            d.line((x - 4, my, x + f.getlength(a) + 4, my), fill=(254, 44, 85), width=lw)
+        x += f.getlength(a)
+    if chk: im.alpha_composite(CHK.resize((cw, cw), Image.LANCZOS), (int(x + 12), int(y + (th - cw) / 2)))
+    sh = sh.filter(ImageFilter.GaussianBlur(6 if style == 'serif' else 3)); sh.alpha_composite(im); return sh
+
+def notes_card(lines, w=900):   # nota del iPhone
+    F = lambda s, wt=700: ImageFont.truetype(FDIR + f'tiktoksans_static/tiktok-sans-latin-{wt}-normal.ttf', s)
+    rows = []
+    for _, tx, sz in lines:
+        clean = re.sub(r'[*~]', '', tx).rstrip('✅ ').rstrip(); rows.append((clean, max(56, int(sz * 0.72)), tx.endswith('✅')))
+    hh = 120 + sum(int(r[1] * 1.35) for r in rows) + 60
+    im = Image.new('RGBA', (w + 80, hh + 80), (0, 0, 0, 0)); sh = Image.new('RGBA', im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle((44, 50, w + 44, hh + 46), 36, fill=(0, 0, 0, 140)); sh = sh.filter(ImageFilter.GaussianBlur(14))
+    d = ImageDraw.Draw(sh); d.rounded_rectangle((40, 40, w + 40, hh + 40), 36, fill=(255, 255, 255, 255))
+    d.text((80, 62), '‹ Notas', font=F(46, 600), fill=(226, 166, 10))
+    y = 160
+    for i, (tx, sz, ck) in enumerate(rows):
+        f = F(sz, 800 if i == 0 else 600); d.text((80, y), tx, font=f, fill=(20, 20, 20))
+        if ck: sh.alpha_composite(CHK.resize((int(sz * 0.9), int(sz * 0.9)), Image.LANCZOS), (int(80 + f.getlength(tx) + 12), int(y + sz * 0.12)))
+        y += int(sz * 1.35)
+    return sh
+
+def band_img(lines):   # banda blanca arriba tipo post
+    F = lambda s: ImageFont.truetype(FDIR + 'tiktoksans_static/tiktok-sans-latin-700-normal.ttf', s)
+    txt = [re.sub(r'[*~]', '', tx) for _, tx, _ in lines]; sz = 74
+    while max(F(sz).getlength(t) for t in txt) > W - 120 and sz > 30: sz -= 2
+    hh = 190 + int(sz * 1.3) * len(txt)
+    im = Image.new('RGBA', (W, hh), (255, 255, 255, 255)); d = ImageDraw.Draw(im); y = 150
+    for t in txt:
+        ck = t.endswith('✅'); t2 = t.rstrip('✅ ').rstrip(); d.text((W / 2, y), t2, font=F(sz), fill=(15, 15, 15), anchor='mt')
+        if ck: im.alpha_composite(CHK.resize((sz, sz), Image.LANCZOS), (int(W / 2 + F(sz).getlength(t2) / 2 + 10), int(y + 4)))
+        y += int(sz * 1.3)
+    return im
+
 def pop(u):  # escala de entrada 0.7 -> 1.08 -> 1.0
     if u >= 1: return 1.0
     return 0.7 + 0.38 * ease(u / 0.6) if u < 0.6 else 1.08 - 0.08 * ease((u - 0.6) / 0.4)
@@ -81,12 +156,16 @@ def stack(lines, y0, gap):   # [[t_aparece(out), img]] -> posiciones centradas a
     return pos
 
 # gancho
-HKL = stack([(d, rich(tx, sz)) for d, tx, sz in HK['lines']], HK.get('y', 820), HK.get('gap', 4))
+HMODE = HK.get('mode', 'lines')
+if HMODE == 'notes': HKL = [(0.0, notes_card(HK['lines']), HK.get('y', 900))]
+elif HMODE == 'band': BAND = band_img(HK['lines']); HKL = []
+else: HKL = stack([(d, styled(tx, sz, HK.get('style'))) for d, tx, sz in HK['lines']], HK.get('y', 820), HK.get('gap', 4))
+if HMODE != 'band': BAND = None
 # subtítulos apilados (tiempos de grabación)
 CAPS = []
 for c in J['caps']:
     a = out_t(c['at']); b = out_t(c['until']) if 'until' in c else 999
-    ls = [(out_t(lt) if lt != 'start' else a, rich(tx, c.get('size', 92))) for lt, tx in c['lines']]
+    ls = [(out_t(lt) if lt != 'start' else a, styled(tx, c.get('size', 92))) for lt, tx in c['lines']]
     CAPS.append((a, b, stack(ls, c.get('y', 1400), c.get('gap', 0))))
 SEO = rich(J['seo'], 40) if J.get('seo') else None
 
@@ -153,15 +232,16 @@ for n in range(int(DUR * FPS)):
         fr = (fr * (1 - HK.get('dim', 0.5))).astype(np.uint8)
         for t0, im, y in HKL:
             if t >= t0: u = (t - t0) / 0.22; overlay(fr, im, W / 2, y, pop(u), min(1, u * 3))
-        if t > INTRO - 0.1:   # corte con flash corto
+        if HK.get('flash', True) and t > INTRO - 0.1:   # corte con flash corto
             k = (t - (INTRO - 0.1)) / 0.1; fr = cv2.addWeighted(fr, 1 - k * 0.6, np.full_like(fr, 255), k * 0.6, 0)
     else:
         fr = warp(SM.get(min(RE, rec_t(t))), *cam(t))
-        if t < INTRO + 0.12: k = 1 - (t - INTRO) / 0.12; fr = cv2.addWeighted(fr, 1 - k * 0.6, np.full_like(fr, 255), k * 0.6, 0)
+        if HK.get('flash', True) and t < INTRO + 0.12: k = 1 - (t - INTRO) / 0.12; fr = cv2.addWeighted(fr, 1 - k * 0.6, np.full_like(fr, 255), k * 0.6, 0)
         for a, b, pos in CAPS:
             if a <= t < b:
                 for t0, im, y in pos:
                     if t >= t0: u = (t - t0) / 0.2; overlay(fr, im, W / 2, y, pop(u), min(1, u * 3))
     if SEO is not None: overlay(fr, SEO, W / 2, J.get('seo_y', 300), 1.0, 0.92)
+    if BAND is not None: overlay(fr, BAND, W / 2, BAND.height / 2)
     p.stdin.write(fr.tobytes())
 p.stdin.close(); p.wait(); print('ok', OUT, round(DUR, 1))
