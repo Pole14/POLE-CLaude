@@ -108,14 +108,16 @@ def styled(text, size, style=None, maxw=900):
         elif style == 'comic':
             sd.text((x + 7, y + 9), a, font=f, fill=(0, 0, 0, 230), stroke_width=max(5, sz // 9), stroke_fill=(0, 0, 0, 230)); d.text((x, y), a, font=f, fill=col, stroke_width=max(5, sz // 9), stroke_fill='black')
         elif style == 'serif':
-            sd.text((x, y + 3), a, font=f, fill=(0, 0, 0, 230)); d.text((x, y), a, font=f, fill=col)
+            sd.text((x, y + 3), a, font=f, fill=(0, 0, 0, 255), stroke_width=max(8, sz // 5), stroke_fill=(0, 0, 0, 255)); d.text((x, y), a, font=f, fill=col)
         else: d.text((x, y), a, font=f, fill=col)
         if k == '~':
             bb = d.textbbox((x, y), a, font=f); my = (bb[1] + bb[3]) // 2; lw = max(6, sz // 11)
             d.line((x - 4, my, x + f.getlength(a) + 4, my), fill=(254, 44, 85), width=lw)
         x += f.getlength(a)
     if chk: im.alpha_composite(CHK.resize((cw, cw), Image.LANCZOS), (int(x + 12), int(y + (th - cw) / 2)))
-    sh = sh.filter(ImageFilter.GaussianBlur(6 if style == 'serif' else 3)); sh.alpha_composite(im); return sh
+    sh = sh.filter(ImageFilter.GaussianBlur(16 if style == 'serif' else 3))
+    if style == 'serif': a_ = np.array(sh); a_[:, :, 3] = np.clip(a_[:, :, 3].astype(int) * 2.2, 0, 235).astype(np.uint8); sh = Image.fromarray(a_)
+    sh.alpha_composite(im); return sh
 
 def notes_card(lines, w=900):   # nota del iPhone
     F = lambda s, wt=700: ImageFont.truetype(FDIR + f'tiktoksans_static/tiktok-sans-latin-{wt}-normal.ttf', s)
