@@ -75,7 +75,10 @@ def rich(text, size, maxw=880):
 # ---------- estilos de texto (15 dic: variedad viral) ----------
 FDIR = '/home/claude/pole-claude/fonts/'
 STYLE = J.get('style', 'stroke')
-SFONT = {'box_white': FDIR + 'tiktoksans_static/tiktok-sans-latin-700-normal.ttf', 'box_black': FDIR + 'tiktoksans_static/tiktok-sans-latin-700-normal.ttf',
+BOXC = {'box_white': ((255, 255, 255, 255), (0, 0, 0), (254, 44, 85)), 'box_black': ((0, 0, 0, 215), (255, 255, 255), (255, 214, 10)),
+        'box_red': ((254, 44, 85, 255), (255, 255, 255), (255, 230, 0)), 'box_yellow': ((255, 214, 10, 255), (0, 0, 0), (230, 0, 60)),
+        'box_cyan': ((37, 244, 238, 255), (0, 0, 0), (230, 0, 60)), 'box_green': ((61, 220, 110, 255), (0, 0, 0), (255, 255, 255))}
+SFONT = {'box_red': FDIR + 'tiktoksans_static/tiktok-sans-latin-800-normal.ttf', 'box_yellow': FDIR + 'tiktoksans_static/tiktok-sans-latin-800-normal.ttf', 'box_cyan': FDIR + 'tiktoksans_static/tiktok-sans-latin-800-normal.ttf', 'box_green': FDIR + 'tiktoksans_static/tiktok-sans-latin-800-normal.ttf', 'box_white': FDIR + 'tiktoksans_static/tiktok-sans-latin-700-normal.ttf', 'box_black': FDIR + 'tiktoksans_static/tiktok-sans-latin-700-normal.ttf',
          'hormozi': FDIR + 'Montserrat-900.ttf', 'serif': FDIR + 'InstrumentSerif-Italic.ttf', 'comic': FDIR + 'LuckiestGuy-Regular.ttf'}
 def styled(text, size, style=None, maxw=900):
     style = style or STYLE
@@ -93,10 +96,9 @@ def styled(text, size, style=None, maxw=900):
     im = Image.new('RGBA', (int(tw) + 2 * pad + 2 * padx, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     x = pad + padx; y = pad + (int(sz * 0.15) if box else 0)
     if box:
-        bg = (255, 255, 255, 255) if style == 'box_white' else (0, 0, 0, 215)
-        if style == 'box_white': ImageDraw.Draw(im).rounded_rectangle((pad + 4, pad + 10, im.width - pad + 4, im.height - pad + 10), radius=int(sz * 0.28), fill=(0, 0, 0, 110)); im = im.filter(ImageFilter.GaussianBlur(10)); d = ImageDraw.Draw(im)
+        bg, base, acc = BOXC[style]
+        if style != 'box_black': ImageDraw.Draw(im).rounded_rectangle((pad + 4, pad + 10, im.width - pad + 4, im.height - pad + 10), radius=int(sz * 0.28), fill=(0, 0, 0, 110)); im = im.filter(ImageFilter.GaussianBlur(10)); d = ImageDraw.Draw(im)
         d.rounded_rectangle((pad, pad, im.width - pad, im.height - pad), radius=int(sz * 0.28), fill=bg)
-        base = (0, 0, 0) if style == 'box_white' else (255, 255, 255); acc = (254, 44, 85) if style == 'box_white' else (255, 214, 10)
     elif style == 'hormozi': base = (255, 255, 255); acc = ACC
     elif style == 'serif': base = (255, 255, 255); acc = (255, 236, 160)
     else: base = (255, 221, 0); acc = (255, 255, 255)
@@ -161,13 +163,13 @@ def stack(lines, y0, gap):   # [[t_aparece(out), img]] -> posiciones centradas a
 HMODE = HK.get('mode', 'lines')
 if HMODE == 'notes': HKL = [(0.0, notes_card(HK['lines']), HK.get('y', 900))]
 elif HMODE == 'band': BAND = band_img(HK['lines']); HKL = []
-else: HKL = stack([(d, styled(tx, sz, HK.get('style'))) for d, tx, sz in HK['lines']], HK.get('y', 820), HK.get('gap', 4))
+else: HKL = stack([(l[0], styled(l[1], l[2], l[3] if len(l) > 3 else HK.get('style'))) for l in HK['lines']], HK.get('y', 820), HK.get('gap', 4))
 if HMODE != 'band': BAND = None
 # subtítulos apilados (tiempos de grabación)
 CAPS = []
 for c in J['caps']:
     a = out_t(c['at']); b = out_t(c['until']) if 'until' in c else 999
-    ls = [(out_t(lt) if lt != 'start' else a, styled(tx, c.get('size', 92))) for lt, tx in c['lines']]
+    ls = [(out_t(lt) if lt != 'start' else a, styled(l[1], c.get('size', 92), l[2] if len(l) > 2 else c.get('style'))) for l in c['lines'] for lt in [l[0]]]
     CAPS.append((a, b, stack(ls, c.get('y', 1400), c.get('gap', 0))))
 SEO = rich(J['seo'], 40) if J.get('seo') else None
 
