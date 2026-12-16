@@ -40,8 +40,9 @@ DUR = out_t(RE)
 # ---------- voz ----------
 voices = []; tl = 0.15
 for v in J['voice_lines']:                        # [{at (s grabación o 'intro'), say}]
-    p = tts(v['say']); t0 = 0.12 if v['at'] == 'intro' else max(out_t(v['at']), tl); voices.append((t0, p)); tl = t0 + adur(p) + 0.08
-DUR = max(DUR, tl + 0.5)
+    p = tts(v['say']); t0 = 0.12 if v['at'] == 'intro' else max(out_t(RE) + 0.1 if v['at'] == 'outro' else out_t(v['at']), tl); voices.append((t0, p)); tl = t0 + adur(p) + 0.08
+T_OUT = out_t(RE); OUTRO = J.get('outro')
+DUR = max(DUR + (OUTRO['dur'] if OUTRO else 0), tl + 0.5)
 
 
 # ---------- texto enriquecido: *acento* (amarillo con brillo), ~tachado~, ✅ al final ----------
@@ -163,6 +164,7 @@ def stack(lines, y0, gap):   # [[t_aparece(out), img]] -> posiciones centradas a
 HMODE = HK.get('mode', 'lines')
 if HMODE == 'notes': HKL = [(0.0, notes_card(HK['lines']), HK.get('y', 900))]
 elif HMODE == 'band': BAND = band_img(HK['lines']); HKL = []
+elif HMODE == 'toggle': HKL = []
 else: HKL = stack([(l[0], styled(l[1], l[2], l[3] if len(l) > 3 else HK.get('style'))) for l in HK['lines']], HK.get('y', 820), HK.get('gap', 4))
 if HMODE != 'band': BAND = None
 # subtítulos apilados (tiempos de grabación)
@@ -226,11 +228,84 @@ def overlay(fr, im, cx, cy, sc=1.0, alpha=1.0):
     if ye <= ys or xe <= xs: return
     sub = a[ys - y0:ye - y0, xs - x0:xe - x0]; sal = al[ys - y0:ye - y0, xs - x0:xe - x0]
     fr[ys:ye, xs:xe] = (fr[ys:ye, xs:xe] * (1 - sal) + sub[:, :, 2::-1] * sal).astype(np.uint8)
+
+# ---------- formato "interruptor" (refs 16 dic): nieve, interruptor sin/con código, foco, elipse, mano, cierre con ticket ----------
+RNG = np.random.default_rng(7)
+FLK = [(RNG.uniform(0, W), RNG.uniform(0, H), RNG.uniform(60, 170), RNG.uniform(2, 6), RNG.uniform(0, 6.28)) for _ in range(150)]
+def snow(fr, t):
+    for x0, y0, sp, r, ph in FLK:
+        y = (y0 + sp * t) % H; x = (x0 + 18 * np.sin(t * 1.3 + ph)) % W
+        cv2.circle(fr, (int(x), int(y)), int(r), (255, 255, 255), -1, cv2.LINE_AA)
+def bg_still(rt, dim):
+    f = warp(Src().get(rt), 1.0, W / 2, H / 2); f = cv2.GaussianBlur(f, (0, 0), 18); return (f * (1 - dim)).astype(np.uint8)
+RED = (254, 44, 85)
+def toggle_img(u):   # u 0 = apagado, 1 = encendido
+    w, h = 300, 160; im = Image.new('RGBA', (w + 40, h + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    c = tuple(int(a + (b - a) * u) for a, b in zip((95, 95, 100), RED))
+    d.rounded_rectangle((20, 20, 20 + w, 20 + h), h // 2, fill=c + (255,))
+    kx = 20 + 12 + (w - h) * u; d.ellipse((kx, 32, kx + h - 24, 20 + h - 12), fill=(255, 255, 255, 255)); return im
+def ticket_img(code):
+    F = ImageFont.truetype(FDIR + 'Montserrat-900.ttf', 120); f2 = ImageFont.truetype(FDIR + 'Montserrat-900.ttf', 34)
+    tw = int(F.getlength(code)); w, h = tw + 120, 220; im = Image.new('RGBA', (w + 20, h + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((10, 10, 10 + w, 10 + h), 34, fill=(18, 18, 22, 240))
+    for x in range(30, w - 10, 34): d.line((10 + x, 14, 10 + x + 18, 14), fill=RED, width=6); d.line((10 + x, 6 + h, 10 + x + 18, 6 + h), fill=RED, width=6)
+    for y in range(30, h - 10, 34): d.line((14, 10 + y, 14, 10 + y + 18), fill=RED, width=6); d.line((6 + w, 10 + y, 6 + w, 10 + y + 18), fill=RED, width=6)
+    d.text((10 + w / 2, 52), 'CÓDIGO' if J.get('lang', 'es') == 'es' else 'CODE', font=f2, fill=RED, anchor='mm'); d.text((10 + w / 2, 140), code, font=F, fill='white', anchor='mm'); return im
+HAND = Image.open(os.path.join(D, '..', 'emo', 'tap_hand.png')).convert('RGBA') if os.path.exists(os.path.join(D, '..', 'emo', 'tap_hand.png')) else None
+TG = None
+if HMODE == 'toggle':
+    TBG = bg_still(HK.get('bg_at', RS), HK.get('dim', 0.55))
+    TOFF = styled(HK['title_off'], 96, 'hormozi'); TON = styled(HK['title_on'], 96, 'hormozi')
+    PB = styled(HK['before'], 200, 'hormozi'); PA = styled('*' + HK['after'] + '*', 200, 'hormozi'); CODE = styled(HK['code'], 92, 'hormozi')
+    EXTRA = [(d_, styled(tx, sz, 'hormozi')) for d_, tx, sz in HK.get('extra', [])]
+    TG = True
+if OUTRO:
+    OBG = bg_still(OUTRO.get('bg_at', RE), 0.55); OTK = ticket_img(OUTRO['code'])
+    OL = [(d_, styled(tx, sz, 'hormozi')) for d_, tx, sz in OUTRO.get('lines', [])]
+MARKS = J.get('marks', [])
+def to_scr(x, y, z, cx, cy, fy):
+    tx = min(0, max(W - z * W, W / 2 - z * cx)); ty = min(0, max(H - z * H, fy - z * cy))
+    return z * S * x + tx, z * S * y + ty - z * OY, z * S
+def draw_marks(fr, t):
+    rt = rec_t(t); z, cx, cy, fy = cam(t)
+    for m in MARKS:
+        a, b = m['t']
+        if not (a <= rt < b): continue
+        u = (rt - a)
+        if m['kind'] == 'spot':
+            x0, y0, s_ = to_scr(m['box'][0], m['box'][1], z, cx, cy, fy); x1, y1, _ = to_scr(m['box'][2], m['box'][3], z, cx, cy, fy)
+            k = min(1, u / 0.25); dark = (fr * (1 - 0.6 * k)).astype(np.uint8)
+            ys, ye, xs, xe = max(0, int(y0)), min(H, int(y1)), max(0, int(x0)), min(W, int(x1))
+            dark[ys:ye, xs:xe] = fr[ys:ye, xs:xe]; fr[:] = dark
+        elif m['kind'] == 'ellipse':
+            x0, y0, _ = to_scr(m['box'][0], m['box'][1], z, cx, cy, fy); x1, y1, _ = to_scr(m['box'][2], m['box'][3], z, cx, cy, fy)
+            ang = int(360 * min(1, u / 0.35)); c = (int((x0 + x1) / 2), int((y0 + y1) / 2)); ax = (int((x1 - x0) / 2 + 26), int((y1 - y0) / 2 + 22))
+            cv2.ellipse(fr, c, ax, 0, -90, -90 + ang, (85, 44, 254), 9, cv2.LINE_AA)
+        elif m['kind'] == 'hand' and HAND is not None:
+            x, y, _ = to_scr(m['pos'][0], m['pos'][1], z, cx, cy, fy); sc = 1.0 - 0.18 * max(0, np.sin(min(1, u / 0.5) * np.pi))
+            hd = HAND.resize((170, 170), Image.LANCZOS); overlay(fr, hd, x + 60, y + 70, sc, min(1, u * 5))
+
 p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', tmp + '/a.wav',
                       '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-b:v', '16M', '-minrate', '12M', '-maxrate', '20M', '-bufsize', '24M', '-g', '120', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '320k', '-shortest', OUT], stdin=subprocess.PIPE)
 for n in range(int(DUR * FPS)):
     t = n / FPS
-    if t < INTRO:   # gancho: resultado real en vivo, oscurecido, con título grande que entra línea a línea
+    if t < INTRO and TG:   # interruptor sin código -> con código sobre fondo desenfocado con nieve
+        fr = TBG.copy(); snow(fr, t); sw = HK.get('t_sw', 2.3); u = min(1, max(0, (t - sw) / 0.28)); u = ease(u)
+        y0 = HK.get('y', 560)
+        overlay(fr, TON if t >= sw else TOFF, W / 2, y0, pop(min(1, t / 0.25)) if t < sw else pop(min(1, (t - sw) / 0.2)))
+        overlay(fr, toggle_img(u), W / 2, y0 + 170, 1.0 + 0.08 * np.sin(u * np.pi))
+        if 0.5 <= t < sw + 0.05: overlay(fr, PB, W / 2, y0 + 360, pop(min(1, (t - 0.5) / 0.22)))
+        if t >= sw + 0.12: overlay(fr, PA, W / 2, y0 + 360, pop(min(1, (t - sw - 0.12) / 0.22)))
+        if t >= sw + 0.45: overlay(fr, CODE, W / 2, y0 + 490, pop(min(1, (t - sw - 0.45) / 0.22)))
+        for d_, im in EXTRA:
+            if t >= sw + d_: overlay(fr, im, W / 2, y0 + 600 + 100 * EXTRA.index((d_, im)), pop(min(1, (t - sw - d_) / 0.22)))
+        if t > INTRO - 0.1: k = (t - (INTRO - 0.1)) / 0.1; fr = cv2.addWeighted(fr, 1 - k * 0.6, np.full_like(fr, 255), k * 0.6, 0)
+    elif OUTRO and t >= T_OUT:   # cierre: ticket con el código + llamada a la acción, con nieve
+        to = t - T_OUT; fr = OBG.copy(); snow(fr, t)
+        overlay(fr, OTK, W / 2, OUTRO.get('y', 700), pop(min(1, to / 0.25)))
+        for i, (d_, im) in enumerate(OL):
+            if to >= d_: overlay(fr, im, W / 2, OUTRO.get('y', 700) + 190 + 95 * i, pop(min(1, (to - d_) / 0.22)))
+    elif t < INTRO:   # gancho: resultado real en vivo, oscurecido, con título grande que entra línea a línea
         z0, cx0, cy0 = HK['open_zoom']; z = z0 + 0.03 * t / INTRO
         fr = warp(SH.get(HK['open_at'] + t), z, *to_out(cx0, cy0))
         fr = (fr * (1 - HK.get('dim', 0.5))).astype(np.uint8)
@@ -241,6 +316,7 @@ for n in range(int(DUR * FPS)):
     else:
         fr = warp(SM.get(min(RE, rec_t(t))), *cam(t))
         if HK.get('flash', True) and t < INTRO + 0.12: k = 1 - (t - INTRO) / 0.12; fr = cv2.addWeighted(fr, 1 - k * 0.6, np.full_like(fr, 255), k * 0.6, 0)
+        draw_marks(fr, t)
         for a, b, pos in CAPS:
             if a <= t < b:
                 for t0, im, y in pos:
