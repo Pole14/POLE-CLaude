@@ -255,12 +255,26 @@ def ticket_img(code):
     d.text((10 + w / 2, 52), 'CÓDIGO' if J.get('lang', 'es') == 'es' else 'CODE', font=f2, fill=RED, anchor='mm'); d.text((10 + w / 2, 140), code, font=F, fill='white', anchor='mm'); return im
 HAND = Image.open(os.path.join(D, '..', 'emo', 'tap_hand.png')).convert('RGBA') if os.path.exists(os.path.join(D, '..', 'emo', 'tap_hand.png')) else None
 TG = None
+COVER = None
 if HMODE == 'toggle':
     TBG = bg_still(HK.get('bg_at', RS), HK.get('dim', 0.55))
     TOFF = styled(HK['title_off'], 96, 'hormozi'); TON = styled(HK['title_on'], 96, 'hormozi')
     PB = styled(HK['before'], 200, 'hormozi'); PA = styled('*' + HK['after'] + '*', 200, 'hormozi'); CODE = styled(HK['code'], 92, 'hormozi')
     EXTRA = [(d_, styled(tx, sz, 'hormozi')) for d_, tx, sz in HK.get('extra', [])]
     TG = True
+    COVER = None
+    if HK.get('cover'):   # portada: logo de Hacoo arriba + fotos de producto abajo, visibles desde el fotograma 0
+        def ccard(path, w, h, bw=10):
+            im = Image.open(path).convert('RGB'); sc = max(w / im.width, h / im.height); im = im.resize((int(im.width * sc) + 1, int(im.height * sc) + 1), Image.LANCZOS)
+            x = (im.width - w) // 2; y = (im.height - h) // 2; im = im.crop((x, y, x + w, y + h))
+            o = Image.new('RGBA', (w + 2 * bw + 12, h + 2 * bw + 22), (0, 0, 0, 0)); d = ImageDraw.Draw(o)
+            d.rounded_rectangle((6, 16, w + 2 * bw + 6, h + 2 * bw + 16), 30, fill=(8, 18, 50, 255))
+            d.rounded_rectangle((6, 6, w + 2 * bw + 6, h + 2 * bw + 6), 30, fill=(16, 34, 92, 255))
+            d.rounded_rectangle((11, 11, w + 2 * bw + 1, h + 2 * bw + 1), 26, fill=(255, 255, 255, 255))
+            m = Image.new('L', (w, h)); ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), 20, fill=255)
+            o.paste(im, (6 + bw, 6 + bw), m); return o
+        CV = D + 'cover/'
+        COVER = (ccard(CV + 'hacoo_logo.png', 190, 190), [ccard(CV + f, 190, 270) for f in ('p1.jpg', 'p2.jpg', 'p3.jpg')])
 if OUTRO:
     OBG = bg_still(OUTRO.get('bg_at', RE), 0.55); OTK = ticket_img(OUTRO['code'])
     OL = [(d_, styled(tx, sz, 'hormozi')) for d_, tx, sz in OUTRO.get('lines', [])]
@@ -294,7 +308,12 @@ for n in range(int(DUR * FPS)):
     if t < INTRO and TG:   # interruptor sin código -> con código sobre fondo desenfocado con nieve
         fr = TBG.copy(); snow(fr, t); sw = HK.get('t_sw', 2.3); u = min(1, max(0, (t - sw) / 0.28)); u = ease(u)
         y0 = HK.get('y', 560)
-        overlay(fr, TON if t >= sw else TOFF, W / 2, y0, pop(min(1, t / 0.25)) if t < sw else pop(min(1, (t - sw) / 0.2)))
+        p0 = lambda x: 0.75 + 0.25 * pop(min(1, max(0, x)))
+        if COVER:
+            overlay(fr, COVER[0], W / 2, 300, p0(t / 0.3))
+            for i, (cx, rot) in enumerate([(300, 6), (540, 0), (780, -6)]):
+                ci = COVER[1][i].rotate(rot, resample=Image.BICUBIC, expand=True); overlay(fr, ci, cx, 1265 + (0 if i == 1 else 20), p0((t - 0.08 * i) / 0.3))
+        overlay(fr, TON if t >= sw else TOFF, W / 2, y0, (p0(t / 0.25) if COVER else pop(min(1, t / 0.25))) if t < sw else pop(min(1, (t - sw) / 0.2)))
         overlay(fr, toggle_img(u), W / 2, y0 + 170, 1.0 + 0.08 * np.sin(u * np.pi))
         if 0.5 <= t < sw + 0.05: overlay(fr, PB, W / 2, y0 + 360, pop(min(1, (t - 0.5) / 0.22)))
         if t >= sw + 0.12: overlay(fr, PA, W / 2, y0 + 360, pop(min(1, (t - sw - 0.12) / 0.22)))
@@ -323,7 +342,7 @@ for n in range(int(DUR * FPS)):
             if a <= t < b:
                 for t0, im, y in pos:
                     if t >= t0: u = (t - t0) / 0.2; overlay(fr, im, W / 2, y, pop(u), min(1, u * 3))
-    if SEO is not None: overlay(fr, SEO, W / 2, J.get('seo_y', 300), 1.0, 0.92)
+    if SEO is not None: overlay(fr, SEO, W / 2, 440 if (TG and COVER and t < INTRO) else J.get('seo_y', 300), 1.0, 0.92)
     if BAND is not None: overlay(fr, BAND, W / 2, BAND.height / 2)
     p.stdin.write(fr.tobytes())
 p.stdin.close(); p.wait(); print('ok', OUT, round(DUR, 1))
