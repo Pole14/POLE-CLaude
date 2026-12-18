@@ -122,7 +122,7 @@ def make_rays(n=14, R=1500):
     return o
 RAYS = make_rays()
 
-WX0, WY0, WX1, WY1 = 60, 480, 1020, 1630; WW, WH_ = WX1 - WX0, WY1 - WY0; RADI = 40
+WX0, WY0, WX1, WY1 = 110, 480, 970, 1390; WW, WH_ = WX1 - WX0, WY1 - WY0; RADI = 40
 def window_parts():
     fr = np.zeros((H, W, 4), np.uint8)
     navy = (92, 34, 16, 255); white = (255, 255, 255, 255)
@@ -215,6 +215,7 @@ def prize_card():
     blit(gtext(CODE, 190, 'yellow', 800), (cw + 40) / 2, 330)
     return im
 CARD = prize_card()
+CARD = cv2.resize(CARD, (int(CARD.shape[1] * 0.9), int(CARD.shape[0] * 0.9)), interpolation=cv2.INTER_AREA)
 
 def counter_img(v): return gtext(f'-{v:.2f} €'.replace('.', ','), 150, 'yellow')
 
@@ -225,6 +226,26 @@ def hook_bg():
     if f.shape[0] < H: f = np.vstack([f, np.zeros((H - f.shape[0], W, 3), np.uint8)])
     return (f * 0.38).astype(np.uint8)
 HBG = hook_bg(); SRC = Src()
+CV = D + 'cover/'
+def card_img(path, w, h, border=12):
+    im = cv2.imread(path); ih, iw = im.shape[:2]; sc = max(w / iw, h / ih); im = cv2.resize(im, (int(iw * sc) + 1, int(ih * sc) + 1), interpolation=cv2.INTER_AREA)
+    y = (im.shape[0] - h) // 2; x = (im.shape[1] - w) // 2; im = im[y:y + h, x:x + w]
+    o = np.zeros((h + 2 * border + 30, w + 2 * border + 14, 4), np.uint8); r = 28
+    def rr(img, x0, y0, x1, y1, r, col):
+        cv2.rectangle(img, (x0 + r, y0), (x1 - r, y1), col, -1, cv2.LINE_AA); cv2.rectangle(img, (x0, y0 + r), (x1, y1 - r), col, -1, cv2.LINE_AA)
+        for cx, cy in ((x0 + r, y0 + r), (x1 - r, y0 + r), (x0 + r, y1 - r), (x1 - r, y1 - r)): cv2.circle(img, (cx, cy), r, col, -1, cv2.LINE_AA)
+    rr(o, 7, 19, w + 2 * border + 7, h + 2 * border + 19, r + border, (50, 18, 8, 255))
+    rr(o, 7, 7, w + 2 * border + 7, h + 2 * border + 7, r + border, (92, 34, 16, 255))
+    rr(o, 12, 12, w + 2 * border + 2, h + 2 * border + 2, r + border - 4, (255, 255, 255, 255))
+    m = np.zeros((h, w, 4), np.uint8); rr(m, 0, 0, w - 1, h - 1, r, (255, 255, 255, 255)); a = m[..., 3:4].astype(np.float32) / 255
+    reg = o[7 + border:7 + border + h, 7 + border:7 + border + w]; reg[..., :3] = (reg[..., :3] * (1 - a) + im * a).astype(np.uint8)
+    return o
+LOGO = card_img(CV + 'hacoo_logo.png', 250, 250, 12)
+PCARDS = [card_img(CV + 'p1.jpg', 250, 380), card_img(CV + 'p2.jpg', 250, 380), card_img(CV + 'p3.jpg', 250, 380)]
+CBG = vgrad((235, 130, 40), (120, 40, 10))
+def pop0(t, d=0.3, s0=0.72):   # la portada ya se ve en el fotograma 0
+    if t <= 0: return s0
+    return s0 + (1 - s0) * bounce(t, d) if t < d else 1.0
 
 RECT = (15, 830, 1165, 1195)
 def draw_rect(fr, M, u):
@@ -267,11 +288,13 @@ last_M = None; frozen = None
 for n in range(int(DUR * FPS)):
     t = n / FPS
     if t < T_HOOK:
-        fr = HBG.copy()
-        put(fr, RAYS, W / 2, 800, 1.0, -t * 14, min(1, t / 0.3))
-        put(fr, HK1, W / 2, 640, bounce(t - 0.05), tilt(t - 0.05, 0.42, -1))
-        put(fr, HK2, W / 2, 850, pop(t - 0.4), tilt(t - 0.4, 0.25, 1))
-        put(fr, HK3, W / 2, 990, pop(t - 0.75), tilt(t - 0.75, 0.25, -1))
+        fr = CBG.copy()
+        put(fr, RAYS, W / 2, 400, 1.0, -t * 14, 1.0)
+        for i, (cx, rot) in enumerate([(265, 7), (540, 0), (815, -7)]):
+            put(fr, PCARDS[i], cx, 1080 + (0 if i == 1 else 30), pop0(t - 0.1 * i), rot)
+        put(fr, LOGO, W / 2, 330, pop0(t, 0.42), tilt(t, 0.42, -1) * 0.5)
+        put(fr, HK2, W / 2, 590, pop0(t - 0.15), tilt(t - 0.15, 0.3, 1))
+        put(fr, HK3, W / 2, 720, pop0(t - 0.3), tilt(t - 0.3, 0.3, -1))
     elif t < T_FINAL:
         fr = BG.copy()
         if t < B_OUT - B_IN + T_B + FREEZE:
@@ -297,21 +320,21 @@ for n in range(int(DUR * FPS)):
             if tc >= 0:
                 v = 70.94 * smooth(min(1, tc / 0.7)); hits = [0.12, 0.24, 0.36, 0.48, 0.6]
                 bump = max([max(0, 1 - (tc - h - 0.25) / 0.12) if tc >= h + 0.25 else 0 for h in hits] + [0])
-                put(fr, counter_img(v), W / 2, 1460, pop(tc, 0.25, 1.2) * (1 + 0.07 * bump))
+                put(fr, counter_img(v), W / 2, 1290, pop(tc, 0.25, 1.2) * (1 + 0.07 * bump))
                 for j, h in enumerate(hits):
                     u = (tc - h) / 0.25
                     if 0 <= u < 1:
-                        side = -1 if j % 2 == 0 else 1; x0, y0 = W / 2 + side * 620, 1150 + 60 * j
-                        x = x0 + (W / 2 - x0) * ease_out(u); y = y0 + (1460 - y0) * u - 220 * math.sin(u * math.pi)
+                        side = -1 if j % 2 == 0 else 1; x0, y0 = W / 2 + side * 560, 1000 + 50 * j
+                        x = x0 + (W / 2 - x0) * ease_out(u); y = y0 + (1290 - y0) * u - 220 * math.sin(u * math.pi)
                         put(fr, BILL, x, y, 1.0 - 0.45 * u, side * 20 * (1 - u), 1.0 if u < 0.8 else (1 - u) / 0.2)
         if T_APPLY <= t < T_APPLY + 0.16:   # flash blanco
             al = 0.75 * (1 - (t - T_APPLY) / 0.16); fr[:] = (fr * (1 - al) + 255 * al).astype(np.uint8)
     else:
         tf = t - T_FINAL; fr = BG.copy()
-        put(fr, RAYS, W / 2, 860, 1.1, -t * 14, min(1, tf / 0.25))
-        put(fr, CARD, W / 2, 860, bounce(tf, 0.45), tilt(tf, 0.45, 1))
-        put(fr, GUARDA, W / 2, 1230, pop(tf - 0.5), tilt(tf - 0.5, 0.25, -1))
-        put(fr, SEOI, W / 2, 1420, 1.0, 0, min(1, tf / 0.3) * 0.9)
+        put(fr, RAYS, W / 2, 760, 1.1, -t * 14, min(1, tf / 0.25))
+        put(fr, CARD, W / 2, 760, bounce(tf, 0.45), tilt(tf, 0.45, 1))
+        put(fr, GUARDA, W / 2, 1110, pop(tf - 0.5), tilt(tf - 0.5, 0.25, -1))
+        put(fr, SEOI, W / 2, 1250, 1.0, 0, min(1, tf / 0.3) * 0.9)
     try: p.stdin.write(fr.tobytes())
     except BrokenPipeError: print("pipe roto en", n, t, fr.shape, fr.dtype); raise
 p.stdin.close(); p.wait(); print('ok', OUT, DUR)
