@@ -80,12 +80,12 @@ BOXC = {'box_white': ((255, 255, 255, 255), (0, 0, 0), (254, 44, 85)), 'box_blac
         'box_red': ((254, 44, 85, 255), (255, 255, 255), (255, 230, 0)), 'box_yellow': ((255, 214, 10, 255), (0, 0, 0), (230, 0, 60)),
         'box_cyan': ((37, 244, 238, 255), (0, 0, 0), (230, 0, 60)), 'box_green': ((61, 220, 110, 255), (0, 0, 0), (255, 255, 255))}
 SFONT = {'box_red': FDIR + 'tiktoksans_static/tiktok-sans-latin-800-normal.ttf', 'box_yellow': FDIR + 'tiktoksans_static/tiktok-sans-latin-800-normal.ttf', 'box_cyan': FDIR + 'tiktoksans_static/tiktok-sans-latin-800-normal.ttf', 'box_green': FDIR + 'tiktoksans_static/tiktok-sans-latin-800-normal.ttf', 'box_white': FDIR + 'tiktoksans_static/tiktok-sans-latin-700-normal.ttf', 'box_black': FDIR + 'tiktoksans_static/tiktok-sans-latin-700-normal.ttf',
-         'hormozi': FDIR + 'Montserrat-900.ttf', 'serif': FDIR + 'InstrumentSerif-Italic.ttf', 'comic': FDIR + 'LuckiestGuy-Regular.ttf'}
+         'hormozi': FDIR + 'Montserrat-900.ttf', 'serif': FDIR + 'InstrumentSerif-Italic.ttf', 'comic': FDIR + 'LuckiestGuy-Regular.ttf', 'comic_w': FDIR + 'LuckiestGuy-Regular.ttf', 'comic_g': FDIR + 'LuckiestGuy-Regular.ttf', 'comic_y': FDIR + 'LuckiestGuy-Regular.ttf'}
 def styled(text, size, style=None, maxw=900):
     style = style or STYLE
     if style == 'stroke': return rich(text, size, maxw)
     chk = text.endswith('✅'); t = text.rstrip('✅ ').rstrip()
-    if style in ('hormozi', 'comic'): t = t.upper()
+    if style == 'hormozi' or style.startswith('comic'): t = t.upper()
     toks = [(m[1:-1], m[0]) if m[0] in '*~' else (m, '') for m in re.findall(r'\*[^*]+\*|~[^~]+~|[^*~]+', t)]
     sz = int(size * (1.25 if style == 'serif' else 1.0)); box = style.startswith('box')
     while True:
@@ -102,13 +102,15 @@ def styled(text, size, style=None, maxw=900):
         d.rounded_rectangle((pad, pad, im.width - pad, im.height - pad), radius=int(sz * 0.28), fill=bg)
     elif style == 'hormozi': base = (255, 255, 255); acc = ACC
     elif style == 'serif': base = (255, 255, 255); acc = (255, 236, 160)
+    elif style == 'comic_w': base = (255, 255, 255); acc = (255, 221, 0)
+    elif style == 'comic_g': base = (72, 222, 98); acc = (255, 255, 255)
     else: base = (255, 221, 0); acc = (255, 255, 255)
     sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
     for a, k in toks:
         col = acc if k == '*' else base
         if style == 'hormozi':
             sd.text((x + 6, y + 8), a, font=f, fill=(0, 0, 0, 200)); d.text((x, y), a, font=f, fill=col, stroke_width=max(5, sz // 9), stroke_fill='black')
-        elif style == 'comic':
+        elif style.startswith('comic'):
             sd.text((x + 7, y + 9), a, font=f, fill=(0, 0, 0, 230), stroke_width=max(5, sz // 9), stroke_fill=(0, 0, 0, 230)); d.text((x, y), a, font=f, fill=col, stroke_width=max(5, sz // 9), stroke_fill='black')
         elif style == 'serif':
             sd.text((x, y + 3), a, font=f, fill=(0, 0, 0, 255), stroke_width=max(8, sz // 5), stroke_fill=(0, 0, 0, 255)); d.text((x, y), a, font=f, fill=col)
@@ -171,7 +173,7 @@ if HMODE != 'band': BAND = None
 CAPS = []
 for c in J['caps']:
     a = out_t(c['at']); b = out_t(c['until']) if 'until' in c else 999
-    ls = [(out_t(lt) if lt != 'start' else a, styled(l[1], c.get('size', 92), l[2] if len(l) > 2 else c.get('style'))) for l in c['lines'] for lt in [l[0]]]
+    ls = [(out_t(lt) if lt != 'start' else a, styled(l[1], l[3] if len(l) > 3 else c.get('size', 92), l[2] if len(l) > 2 else c.get('style'))) for l in c['lines'] for lt in [l[0]]]
     CAPS.append((a, b, stack(ls, c.get('y', 1400), c.get('gap', 0))))
 SEO = rich(J['seo'], 40) if J.get('seo') else None
 
