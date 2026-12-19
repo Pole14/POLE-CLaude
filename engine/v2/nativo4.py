@@ -297,6 +297,15 @@ def draw_marks(fr, t):
             x0, y0, _ = to_scr(m['box'][0], m['box'][1], z, cx, cy, fy); x1, y1, _ = to_scr(m['box'][2], m['box'][3], z, cx, cy, fy)
             ang = int(360 * min(1, u / 0.35)); c = (int((x0 + x1) / 2), int((y0 + y1) / 2)); ax = (int((x1 - x0) / 2 + 26), int((y1 - y0) / 2 + 22))
             cv2.ellipse(fr, c, ax, 0, -90, -90 + ang, (85, 44, 254), 9, cv2.LINE_AA)
+        elif m['kind'] == 'rect':   # rectángulo rojo que se dibuja en 0,3 s
+            x0, y0, _ = to_scr(m['box'][0], m['box'][1], z, cx, cy, fy); x1, y1, _ = to_scr(m['box'][2], m['box'][3], z, cx, cy, fy)
+            x0, x1 = max(8, x0), min(W - 8, x1); k = min(1, u / 0.3)
+            pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)]; per = 2 * ((x1 - x0) + (y1 - y0)); left = per * k; path = [pts[0]]
+            for p0, p1 in zip(pts, pts[1:]):
+                L = max(1e-3, abs(p1[0] - p0[0]) + abs(p1[1] - p0[1]))
+                if left >= L: path.append(p1); left -= L
+                else: path.append((p0[0] + (p1[0] - p0[0]) * left / L, p0[1] + (p1[1] - p0[1]) * left / L)); break
+            cv2.polylines(fr, [np.int32(path)], False, (40, 30, 235), 10, cv2.LINE_AA)
         elif m['kind'] == 'hand' and HAND is not None:
             x, y, _ = to_scr(m['pos'][0], m['pos'][1], z, cx, cy, fy); sc = 1.0 - 0.18 * max(0, np.sin(min(1, u / 0.5) * np.pi))
             hd = HAND.resize((170, 170), Image.LANCZOS); overlay(fr, hd, x + 60, y + 70, sc, min(1, u * 5))
