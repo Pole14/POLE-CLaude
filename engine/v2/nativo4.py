@@ -33,15 +33,32 @@ def tts(text):
 HK = J['hook']; INTRO = HK['dur']                 # gancho sobre el resultado
 RS, RE = J.get('rec_in', 0.0), J.get('rec_out', 99)
 cap = cv2.VideoCapture(D + J['rec']); SFPS = cap.get(5); NREC = int(cap.get(7)); RE = min(RE, NREC / SFPS)
-def rec_t(t): return RS + max(0, t - INTRO)          # tiempo de salida -> tiempo de grabación
-def out_t(r): return INTRO + (r - RS)                # tiempo de grabación -> salida
+HOLDS = []   # [(t grabación, s de pausa)] para que la voz y el texto vayan con la imagen
+def out_t(r): return INTRO + (r - RS) + sum(d for hr, d in HOLDS if hr <= r)
+def rec_t(t):
+    if t < INTRO: return RS
+    cum = 0.0
+    for hr, d in sorted(HOLDS):
+        hs = INTRO + (hr - RS) + cum
+        if t < hs: return RS + (t - INTRO) - cum
+        if t < hs + d: return hr
+        cum += d
+    return RS + (t - INTRO) - cum
 DUR = out_t(RE)
 
 # ---------- voz ----------
 voices = []; tl = 0.15
 for v in J['voice_lines']:                        # [{at (s grabación o 'intro'), say}]
-    p = tts(v['say']); t0 = 0.12 if v['at'] == 'intro' else max(out_t(RE) + 0.1 if v['at'] == 'outro' else out_t(v['at']), tl); voices.append((t0, p)); tl = t0 + adur(p) + 0.08
-T_OUT = out_t(RE); OUTRO = J.get('outro')
+    p = tts(v['say'])
+    if v['at'] == 'intro': t0 = 0.12
+    elif v['at'] == 'outro': t0 = max(out_t(RE) + 0.1, tl)
+    else:
+        t0 = out_t(v['at'])
+        if t0 < tl - 0.02 and J.get('sync', True): HOLDS.append((v['at'], tl - t0)); t0 = out_t(v['at'])
+        t0 = max(t0, tl)
+    voices.append((t0, p)); tl = t0 + adur(p) + 0.08
+if HOLDS: print('pausas', [(round(a, 2), round(b, 2)) for a, b in HOLDS])
+DUR = out_t(RE); T_OUT = out_t(RE); OUTRO = J.get('outro')
 DUR = max(DUR + (OUTRO['dur'] if OUTRO else 0), tl + 0.5)
 
 
@@ -80,7 +97,7 @@ BOXC = {'box_white': ((255, 255, 255, 255), (0, 0, 0), (254, 44, 85)), 'box_blac
         'box_red': ((254, 44, 85, 255), (255, 255, 255), (255, 230, 0)), 'box_yellow': ((255, 214, 10, 255), (0, 0, 0), (230, 0, 60)),
         'box_cyan': ((37, 244, 238, 255), (0, 0, 0), (230, 0, 60)), 'box_green': ((61, 220, 110, 255), (0, 0, 0), (255, 255, 255))}
 SFONT = {'box_red': FDIR + 'tiktoksans_static/tiktok-sans-latin-800-normal.ttf', 'box_yellow': FDIR + 'tiktoksans_static/tiktok-sans-latin-800-normal.ttf', 'box_cyan': FDIR + 'tiktoksans_static/tiktok-sans-latin-800-normal.ttf', 'box_green': FDIR + 'tiktoksans_static/tiktok-sans-latin-800-normal.ttf', 'box_white': FDIR + 'tiktoksans_static/tiktok-sans-latin-700-normal.ttf', 'box_black': FDIR + 'tiktoksans_static/tiktok-sans-latin-700-normal.ttf',
-         'hormozi': FDIR + 'Montserrat-900.ttf', 'serif': FDIR + 'InstrumentSerif-Italic.ttf', 'comic': FDIR + 'LuckiestGuy-Regular.ttf', 'comic_w': FDIR + 'LuckiestGuy-Regular.ttf', 'comic_g': FDIR + 'LuckiestGuy-Regular.ttf', 'comic_y': FDIR + 'LuckiestGuy-Regular.ttf'}
+         'hormozi': FDIR + 'tiktoksans_static/tiktok-sans-latin-800-normal.ttf', 'serif': FDIR + 'InstrumentSerif-Italic.ttf', 'comic': FDIR + 'LuckiestGuy-Regular.ttf', 'comic_w': FDIR + 'LuckiestGuy-Regular.ttf', 'comic_g': FDIR + 'LuckiestGuy-Regular.ttf', 'comic_y': FDIR + 'LuckiestGuy-Regular.ttf'}
 def styled(text, size, style=None, maxw=900):
     style = style or STYLE
     if style == 'stroke': return rich(text, size, maxw)
@@ -213,7 +230,9 @@ class Src:   # lectura secuencial a resolución completa (sin caché JPEG ni dob
             ok, f = s.c.read(); s.n += 1
             if not ok: break
             for a, b, (x0, y0, x1, y1) in BLUR:
-                if a <= s.n / SFPS <= b: f[y0:y1, x0:x1] = cv2.GaussianBlur(f[y0:y1, x0:x1], (0, 0), 28)
+                if a <= s.n / SFPS <= b:
+                    ring = np.concatenate([f[y0:y0+6, x0:x1].reshape(-1, 3), f[y1-6:y1, x0:x1].reshape(-1, 3)])
+                    f[y0:y1, x0:x1] = np.median(ring, axis=0).astype(np.uint8)
             s.f = f
         return s.f
 SH, SM = Src(), Src()
@@ -247,7 +266,7 @@ def toggle_img(u):   # u 0 = apagado, 1 = encendido
     d.rounded_rectangle((20, 20, 20 + w, 20 + h), h // 2, fill=c + (255,))
     kx = 20 + 12 + (w - h) * u; d.ellipse((kx, 32, kx + h - 24, 20 + h - 12), fill=(255, 255, 255, 255)); return im
 def ticket_img(code):
-    F = ImageFont.truetype(FDIR + 'Montserrat-900.ttf', 120); f2 = ImageFont.truetype(FDIR + 'Montserrat-900.ttf', 34)
+    F = ImageFont.truetype(FDIR + 'tiktoksans_static/tiktok-sans-latin-800-normal.ttf', 120); f2 = ImageFont.truetype(FDIR + 'tiktoksans_static/tiktok-sans-latin-800-normal.ttf', 34)
     tw = int(F.getlength(code)); w, h = tw + 120, 220; im = Image.new('RGBA', (w + 20, h + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle((10, 10, 10 + w, 10 + h), 34, fill=(18, 18, 22, 240))
     for x in range(30, w - 10, 34): d.line((10 + x, 14, 10 + x + 18, 14), fill=RED, width=6); d.line((10 + x, 6 + h, 10 + x + 18, 6 + h), fill=RED, width=6)
