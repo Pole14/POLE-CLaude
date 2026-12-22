@@ -220,6 +220,29 @@ elif ID == 'G5':    # CRONÓMETRO (FR): cuánto se tarda en poner el código
             if r > 6.2: rect(fr, (10, 928, 1170, 1328), (r - 6.2) / .3)
             put(fr, C[i], 540, 1250, pop(u / .2))
 
+elif ID == 'G6':    # CONTADOR: el precio grande arriba baja en directo
+    REC = LE; SEG = [("Mira cómo baja este pedido de Hacoo.", .3, 1.9), ("Ahora mismo marca setenta y siete con cincuenta.", 1.9, 2.4), ("Pongo ele, e, dieciocho en el cupón,", 2.5, 4.75), ("solicitar,", 4.75, 5.68), ("y baja a sesenta y tres con cincuenta y cinco.", 5.75, 7.3), ("Son trece con noventa y cinco menos. Guárdalo para tu próximo pedido.", 7.3, 7.35)]
+    PR = {}
+    def price(v, st):
+        k = (round(v, 2), st)
+        if k not in PR:
+            o = card(760, 236, 46, (20, 20, 24, 255)); d = ImageDraw.Draw(o); d.text((410, 70), 'total del pedido', font=F(42, 600), fill=(170, 170, 178), anchor='mm')
+            d.text((410, 172), f'{v:.2f} €'.replace('.', ','), font=F(150), fill=(255, 255, 255) if st == 0 else (74, 222, 128), anchor='mm'); PR[k] = o
+        return PR[k]
+    HK = vstack([txt('mira cómo baja', 116), txt('mi pedido de *hacoo*', 100)]); C = [None, txt('sin código', 92), txt('escribo *LE18*', 96), txt('solicitar', 96), txt('*-18 %*', 140), vstack([txt('*-13,95 €*', 130), txt('código LE18', 84), txt('guárdalo', 62, em='n_pin')])]
+    def draw(fr, i, u, t, r):
+        m = ease((t - SEGT[1][0]) / .3)
+        if m < 1: fr[:] = (fr * (.5 + .5 * m)).astype(np.uint8)
+        else: cv2.rectangle(fr, (0, 190), (W, 575), (244, 244, 244), -1)
+        k = ease(u / 1.1) if i == 4 else (1 if i > 4 else 0); v = 77.5 - 13.95 * k
+        put(fr, price(v, 1 if i >= 4 else 0), 540, 900 + (385 - 900) * m, 1 + (.05 if i == 4 and u < 1.1 else 0))
+        if m <= 0: put(fr, HK, 540, 610, pop(t / .25))
+        if i == 1: rect(fr, (15, 1330, 1165, 1425), u / .3)
+        if i == 2: rect(fr, (20, 862, 1160, 950), u / .3)
+        if i == 3: hand(fr, 1030, 905, u)
+        if i >= 4: rect(fr, (15, 1365, 1165, 1455), u / .3 if i == 4 else 1)
+        if i >= 1: put(fr, C[i], 540, 1185 if i < 4 else 1300, pop(u / .2))
+
 # ---------- montaje ----------
 RC = Rec(*REC); SEGT = []; t0 = .1; V = []
 for s, a, b in SEG:
