@@ -5,9 +5,9 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib5.py')).r
 ID, OUT = sys.argv[1], sys.argv[2]; VS = 1.05; WHT = (255, 255, 255)
 SE = ('se25.mp4', [(0, 99, (20, 355, 1110, 505))]); F2 = ('fr_se25_clean.mp4', [(0, 5.88, (40, 340, 1140, 590)), (5.881, 99, (40, 340, 1140, 492))]); EN = ('en90.mp4', [(0, 99, (20, 340, 1160, 610))])
 # cajas por grabación (coordenadas de la grabación)
-BX = {'le18.mp4': dict(f=(20, 862, 1160, 950), b=(1030, 905), t0=(15, 1330, 1165, 1425), t=(15, 1365, 1165, 1455)),
+BX = {'le18.mp4': dict(f=(20, 862, 1160, 950), b=(1030, 905), t0=(15, 1330, 1165, 1425), t=(15, 1368, 1165, 1466)),
  'h180.mp4': dict(f=(25, 640, 1155, 742), b=(960, 690), t0=(15, 1105, 1165, 1205), t=(15, 1105, 1165, 1205), c=(15, 1015, 1165, 1095), k=(20, 928, 1160, 1335), s=(15, 925, 1165, 1010)),
- 'fr120_clean.mp4': dict(f=(30, 690, 1150, 790), b=(980, 740), t0=(15, 1160, 1165, 1262), t=(15, 1200, 1165, 1300), k=(10, 928, 1170, 1328), s=(15, 975, 1165, 1060), c=(15, 1105, 1165, 1190)),
+ 'fr120_clean.mp4': dict(f=(30, 690, 1150, 790), b=(980, 740), t0=(15, 1160, 1165, 1262), t=(15, 1200, 1165, 1300), k=(10, 928, 1170, 1328), s2=(15, 1015, 1165, 1100), s=(15, 975, 1165, 1060), c=(15, 1105, 1165, 1190)),
  'en90.mp4': dict(f=(20, 720, 1160, 830), b=(972, 784), t0=(15, 1205, 1165, 1300), t=(15, 1205, 1165, 1300), c=(15, 1115, 1165, 1200), s=(15, 1025, 1165, 1110))}
 BX['se25.mp4'] = BX['h180.mp4']; BX['fr_se25_clean.mp4'] = BX['fr120_clean.mp4']
 # tramo: (frase, r0, r1, [líneas], opciones)  líneas: (texto, tamaño, emoji)
@@ -95,12 +95,116 @@ J = {
   s("That's ninety percent off one item, not the whole order.", 9.9, 10.3, [('90% off 1 item', 108), ('not the whole order', 70)], box='c'),
   s("Save it for your next Hacoo order.", 10.3, 10.6, [('save it for your', 92), ('next order', 92)], sub=('90SALES', 76, 'n_pin'), box='t')]),
 }
+ES = ('es120.mp4', [(0, 2.61, (150, 195, 620, 262)), (3.0, 4.05, (20, 330, 1110, 720)), (4.051, 12.3, (20, 340, 1110, 520)), (12.301, 99, (20, 340, 1110, 488))]); E1 = ('en120.mp4', [(0, 99, (20, 340, 1160, 610))])
+BX['es120.mp4'] = dict(f=(25, 640, 1155, 750), b=(930, 685), t0=(15, 1105, 1165, 1205), t=(15, 1097, 1165, 1197), c=(15, 1000, 1165, 1092), s=(15, 915, 1165, 1000), k=(10, 932, 1170, 1328))
+BX['en120.mp4'] = dict(f=(20, 720, 1160, 835), b=(972, 772), t0=(15, 1205, 1165, 1305), t=(15, 1205, 1165, 1305), c=(15, 1112, 1165, 1205), s=(15, 1020, 1165, 1110), k=(15, 1010, 1165, 1390))
+BX['le18.mp4'].update(c=(15, 1272, 1165, 1362))
+J.update({
+'K1': dict(rec=ES, seo='cupón hacoo 120€ código descuento', y=1130, S=[
+  s("Este es mi carrito de Hacoo: unas zapatillas, treinta y cinco con cuarenta y siete.", .2, 2.5, [('mi carrito', 124), ('de hacoo', 124)], sub=('35,47 €', 92, 'n_bag'), y0=900),
+  s("Con el envío, treinta y nueve con diecisiete.", 4.1, 5.4, [('con el envío', 84), ('39,17 €', 150)], box='t0'),
+  s("Antes de pagar escribo ciento veinte Hacoo,", 6.5, 9.3, [('120HACOO', 128)], box='f'),
+  s("solicitar,", 9.5, 10.17, [('solicitar', 112)], hand=1),
+  s("y se queda en tres con setenta.", 10.24, 11.4, [('3,70 €', 170)], box='t', cam=(1.25, 1147, 1), yy=1330),
+  s("O sea, solo pago el envío.", 11.4, 11.9, [('solo el envío', 116)], sub=('en este pedido', 62, 'n_truck'), box='s', yy=1290),
+  s("Llega hasta ciento veinte euros, en productos seleccionados.", 14.0, 15.0, [('hasta 120 €', 124), ('productos seleccionados', 64)], box='k', yy=1290),
+  s("Guárdalo para tu próximo carrito.", 15.0, 15.1, [('guárdalo para tu', 92), ('próximo carrito', 92)], sub=('120HACOO', 72, 'n_pin'), box='k', yy=1290)]),
+'K2': dict(rec=ES, seo='código hacoo 120HACOO cupón 90% menos', y=1130, S=[
+  s("Pedido de treinta y nueve euros en Hacoo, y pagué tres con setenta.", 11.0, 11.5, [('pagué 3,70 €', 124), ('en hacoo', 124)], sub=('(antes 39,17 €)', 72, 'n_moneyfly'), box='t', y0=1300),
+  s("Vuelvo atrás, al carrito.", 11.0, .3, [('vuelvo atrás', 116)], rew=1),
+  s("Era un solo artículo.", .3, 1.6, [('1 artículo', 116), ('35,47 €', 116)], cy=900),
+  s("Más el envío, treinta y nueve con diecisiete.", 4.1, 5.4, [('39,17 €', 150)], box='t0'),
+  s("En el cupón va ciento veinte Hacoo,", 6.5, 9.3, [('120HACOO', 128)], box='f'),
+  s("solicitar,", 9.5, 10.17, [('solicitar', 112)], hand=1),
+  s("y me quita treinta y cinco con cuarenta y siete.", 10.24, 11.4, [('-35,47 €', 150)], box='c', cam=(1.25, 1048, 1), yy=1330),
+  s("Un noventa por ciento menos, en este pedido.", 11.4, 11.9, [('90 % menos', 124), ('en este pedido', 76)], box='t', yy=1290),
+  s("Son hasta ciento veinte euros, en productos seleccionados. Guárdalo.", 14.0, 15.1, [('hasta 120 €', 118), ('productos seleccionados', 62)], sub=('guárdalo', 72, 'n_pin'), box='k', yy=1290)]),
+'L1': dict(rec=LE, seo='cupón descuento hacoo sin código vs con código', y=1290, S=[
+  s("El mismo pedido de Hacoo, con y sin cupón.", 1.8, 1.9, [('hacoo con', 118), ('y sin cupón', 118)], sub=('(mismo pedido)', 64, 'n_eyes'), y0=1340),
+  s("Sin cupón, setenta y siete con cincuenta.", 1.9, 2.2, [('sin cupón', 90), ('77,50 €', 140)], box='t0', yy=1310),
+  s("Con cupón, sesenta y tres con cincuenta y cinco.", 6.4, 6.6, [('con cupón', 90), ('63,55 €', 140)], box='t', wipe=1, yy=1310),
+  s("El cupón es ele, e, dieciocho, y va aquí.", 2.45, 4.75, [('LE18', 160)], box='f', cy=1165, wipe=1),
+  s("Solicitar,", 4.75, 5.68, [('solicitar', 112)], hand=1),
+  s("y salen trece con noventa y cinco de descuento.", 5.75, 6.8, [('-13,95 €', 150)], box='c', cam=(1.25, 1318, 1), yy=1370),
+  s("Es un dieciocho por ciento, con tope de dieciocho euros.", 6.8, 7.2, [('-18 %', 140), ('hasta 18 €', 90)], box='t', yy=1310),
+  s("Mándaselo a quien compre en Hacoo.", 7.2, 7.3, [('mándaselo a quien', 88), ('compre en hacoo', 88)], sub=('LE18', 76, 'n_gift'), box='t', yy=1330)]),
+'L2': dict(rec=LE, seo='código hacoo LE18 descuento diciembre 2026', y=1330, S=[
+  s("Si estás a punto de pagar en Hacoo, para un segundo.", 1.8, 1.9, [('espera antes', 118), ('de pagar', 118), ('en hacoo', 118)], y0=1330),
+  s("Mira tu total. El mío, setenta y siete con cincuenta.", 1.9, 2.0, [('mira tu total', 104), ('77,50 €', 124)], spot='t0'),
+  s("Y ahora mira esta casilla.", 2.0, 2.3, [('y esta', 112), ('casilla', 112)], spot='f', cy=1180),
+  s("Pon ele, e, dieciocho,", 2.45, 4.75, [('LE18', 160)], box='f', cy=1165),
+  s("solicitar,", 4.75, 5.68, [('solicitar', 112)], hand=1),
+  s("y el total cambia: sesenta y tres con cincuenta y cinco.", 5.8, 6.8, [('63,55 €', 160)], spot='t'),
+  s("Trece con noventa y cinco menos.", 6.8, 7.2, [('-13,95 €', 150)], spot='c'),
+  s("Descuenta hasta dieciocho euros. Guárdalo.", 7.2, 7.3, [('hasta 18 €', 118), ('guárdalo', 90)], sub=('LE18', 76, 'n_pin'), box='t')]),
+'M1': dict(rec=SE, seo='cupón hacoo 25% diciembre envío gratis', y=1330, S=[
+  s("Esta casilla de Hacoo, no la dejes vacía.", .3, .5, [('no dejes vacía', 104), ('esta casilla', 104), ('de hacoo', 118)], spot='f', y0=1190),
+  s("Vacía, el pedido son setenta con noventa y cuatro.", .5, .6, [('casilla vacía', 88), ('70,94 €', 140)], spot='t0'),
+  s("Con el código ese, e, veinticinco,", 2.9, 5.7, [('SE25', 160)], box='f', cy=1080),
+  s("y solicitar,", 6.7, 7.42, [('solicitar', 112)], hand=1, cy=1080),
+  s("son cincuenta y tres con veinte.", 7.46, 8.3, [('con el código', 88), ('53,20 €', 140)], spot='t'),
+  s("Diecisiete con setenta y cuatro menos,", 8.3, 8.4, [('-17,74 €', 150)], spot='c'),
+  s("y el envío, a cero.", 8.4, 8.42, [('envío', 104), ('0,00 €', 130)], spot='s'),
+  s("Es un veinticinco por ciento. Guárdalo antes de pedir.", 9.2, 10.4, [('-25 %', 150), ('guárdalo', 92)], sub=('SE25', 72, 'n_pin'), box='k', cy=1290)]),
+'M2': dict(rec=SE, seo='código descuento hacoo SE25 25% menos', y=1130, S=[
+  s("Cupón de Hacoo del veinticinco por ciento. Este es el resultado.", 7.6, 8.3, [('cupón hacoo', 116), ('25 % menos', 124)], sub=('53,20 €', 84, 'n_fire'), box='t', y0=1210),
+  s("Y así era antes.", 8.3, .3, [('antes', 128)], rew=1),
+  s("Setenta con noventa y cuatro.", .4, .5, [('70,94 €', 160)], box='t0'),
+  s("Toco la casilla y pongo ese, e, veinticinco,", 1.9, 5.7, [('SE25', 160)], box='f'),
+  s("le doy a solicitar,", 6.4, 7.42, [('solicitar', 112)], hand=1),
+  s("y ahí está el descuento.", 7.46, 8.3, [('-17,74 €', 150)], box='c', cam=(1.25, 1055, 1), yy=1290),
+  s("Envío gratis incluido, en productos específicos.", 9.2, 10.4, [('envío gratis', 112), ("productos específicos", 68)], sub=("con SE25", 64, 'n_truck'), box='k', yy=1290),
+  s("Pásaselo a quien tenga algo en el carrito.", 10.4, 11.0, [('pásaselo', 124)], sub=('SE25', 80, 'n_gift'), box='k', yy=1290)]),
+'N1': dict(rec=H1, seo='cupón 180€ hacoo código HACOO180', y=1130, S=[
+  s("El cupón de Hacoo de ciento ochenta euros, en mi pedido.", .4, .9, [('hacoo', 150), ('cupón 180 €', 128)], sub=('(en mi pedido)', 64, 'n_gift'), y0=1200),
+  s("Dos artículos, setenta con noventa y cuatro.", .9, 1.6, [('2 artículos', 88), ('70,94 €', 140)], box='t0', cam=(1.28, 1155, 1), yy=1290),
+  s("Bajo a la casilla y escribo Hacoo ciento ochenta,", 2.6, 5.5, [('HACOO180', 128)], box='f', cam=(1.28, 690, 0), yy=1240),
+  s("solicitar,", 6.4, 7.44, [('solicitar', 112)], hand=1, cam=(1.28, 690, 1), yy=1240),
+  s("y me descuenta los setenta con noventa y cuatro.", 7.5, 8.35, [('-70,94 €', 150)], box='c', cam=(1.28, 1055, 1), yy=1290),
+  s("Si tu pedido es más grande, cubre hasta ciento ochenta.", 8.9, 9.8, [('cubre hasta', 88), ('180 €', 160)], box='k', yy=1290),
+  s("Solo en productos seleccionados. Guárdalo.", 9.8, 9.9, [('productos', 92), ('seleccionados', 92)], sub=('HACOO180', 72, 'n_pin'), box='k', yy=1290)]),
+'O1': dict(rec=FR, seo='code promo hacoo 120HACOO réduction décembre', y=1190, S=[
+  s("Trente-six livres de moins sur ma commande Hacoo.", 5.74, 5.84, [('-£36.15 sur', 112), ('ma commande', 112), ('hacoo', 124)], box='c', y0=1240),
+  s("Retour en arrière.", 5.62, .3, [('retour', 124), ('en arrière', 112)], rew=1),
+  s("Deux articles, livraison à zéro, total trente-six quinze.", .4, .6, [('2 articles', 88), ('£36.15', 140)], box='t0'),
+  s("La case est ici. J'y mets cent vingt Hacoo,", 1.2, 4.2, [('120HACOO', 128)], box='f', cy=1100),
+  s("appliquer,", 4.75, 5.62, [('appliquer', 112)], hand=1),
+  s("et la ligne coupon se remplit.", 5.72, 5.84, [('coupon', 88), ('-£36.15', 140)], box='c', cam=(1.25, 1147, 1), cy=1320),
+  s("Ça marche jusqu'à cent vingt, sur des produits sélectionnés.", 6.3, 7.1, [("jusqu'à 120", 118), ('produits sélectionnés', 68)], box='k', cy=1290),
+  s("Enregistre-le avant de commander.", 7.1, 7.2, [('enregistre-le', 104)], sub=('120HACOO', 76, 'n_pin'), box='k', cy=1290)]),
+'O2': dict(rec=FR, seo='code hacoo france où mettre le code promo', y=1370, S=[
+  s("Cette case sur Hacoo, ne la laisse pas vide.", .35, .45, [('ne laisse pas', 104), ('cette case vide', 104), ('sur hacoo', 118)], spot='f', y0=1220),
+  s("Vide, je paie trente-six livres quinze.", .45, .5, [('case vide', 92), ('£36.15', 140)], spot='t0'),
+  s("Dans la case, je tape cent vingt Hacoo,", 1.4, 4.2, [('120HACOO', 128)], box='f', cy=1100),
+  s("j'appuie sur appliquer,", 4.75, 5.62, [('appliquer', 112)], hand=1, cy=1190),
+  s("et le coupon retire tout le prix des articles.", 5.72, 5.84, [('coupon', 92), ('-£36.15', 140)], spot='c'),
+  s("Les frais de port, ici, étaient déjà à zéro.", 5.72, 5.8, [('frais de port', 96), ('£0.00', 130)], spot='s2'),
+  s("C'est jusqu'à cent vingt, sur des produits sélectionnés. Garde-le.", 6.3, 7.1, [("jusqu'à 120", 118), ('produits sélectionnés', 64)], sub=('garde-le', 72, 'n_pin'), box='k', cy=1290)]),
+'O3': dict(rec=F2, seo='code promo hacoo sans code vs avec code', y=1190, S=[
+  s("Ma commande Hacoo, sans code et avec code.", .3, .4, [('hacoo', 140), ('sans code', 108), ('vs avec code', 108)], y0=1210),
+  s("Sans code, trente-six livres quinze.", .4, .45, [('sans code', 88), ('£36.15', 140)], box='t0'),
+  s("Avec, vingt-sept livres onze.", 5.72, 5.74, [('avec code', 88), ('£27.11', 140)], box='t', wipe=1),
+  s("Le code, c'est S, E, vingt-cinq. Il se met ici.", 1.0, 3.3, [('SE25', 160)], box='f', cy=1100, wipe=1),
+  s("Appliquer,", 4.8, 5.62, [('appliquer', 112)], hand=1),
+  s("et neuf livres de moins.", 5.7, 5.74, [('-£9.04', 150)], box='c', cam=(1.25, 1147, 1), cy=1320),
+  s("Vingt-cinq pour cent, livraison offerte.", 6.5, 6.8, [('-25 %', 150), ('livraison offerte', 80)], box='k', cy=1290),
+  s("Envoie-le à ton pote qui commande sur Hacoo.", 6.8, 6.9, [('envoie-le', 112), ('à ton pote', 92)], sub=('SE25', 80, 'n_gift'), box='k', cy=1290)]),
+'P1': dict(rec=E1, seo='hacoo discount code december 2026', y=1240, S=[
+  s("Same Hacoo order, with a code and without.", 4.62, 4.7, [('hacoo', 140), ('with code', 108), ('vs no code', 108)], y0=1290),
+  s("No code: seventy thirty-four.", 4.65, 4.7, [('no code', 92), ('70,34 €', 140)], box='t0'),
+  s("With the code, the coupon line fills up.", 9.1, 9.3, [('with code', 92), ('-70,34 €', 140)], box='c', wipe=1),
+  s("Here's where it goes. One twenty Hacoo, all together,", 5.25, 7.9, [('120HACOO', 128)], box='f', cy=1170, wipe=1),
+  s("then tap apply.", 8.4, 8.9, [('apply', 124)], hand=1),
+  s("It covers up to a hundred and twenty euros,", 9.0, 9.8, [('up to 120 €', 124)], box='c', cam=(1.25, 1159, 1), yy=1390),
+  s("on selected products, so check your basket first.", 9.8, 10.4, [('selected', 104), ('products only', 104)], sub=('check your basket', 62, 'n_bag'), box='t'),
+  s("Save it, or send it to whoever orders on Hacoo.", 10.4, 10.6, [('save it', 130)], sub=('120HACOO', 78, 'n_pin'), box='t')]),
+})
 j = J[ID]; REC = j['rec']; B = BX[REC[0]]; SG = j['S']; RC = Rec(*REC); T = []; V = []; t0 = .06
 for q in SG:
     p = tts(q['p'], VS); dv = adur(p); span = abs(q['b'] - q['a']); d = max(dv + .06, 0 if q.get('rew') else span / 1.5); V.append((t0, p)); T.append((t0 if T else 0, d + (0 if T else .06))); t0 += d
 DUR = t0 + .5; T[-1] = (T[-1][0], T[-1][1] + .5); print(ID, round(DUR, 2), [(round(a, 1), round(d, 2)) for a, d in T])
 CAP = [vstack([txt(c[0], c[1], WHT, WHT, em=c[2] if len(c) > 2 else None) for c in q['cap']], -18) for q in SG]; SUB = [txt(q['sub'][0], q['sub'][1], WHT, WHT, em=q['sub'][2]) if q.get('sub') else None for q in SG]; SEO = txt(j['seo'], 34, w=700)
-DY0 = {'le18.mp4': 7, 'h180.mp4': -9, 'se25.mp4': -9, 'en90.mp4': -8}.get(REC[0], -13)
+DY0 = {'le18.mp4': 7, 'h180.mp4': -9, 'se25.mp4': -9, 'en90.mp4': -8, 'es120.mp4': 0, 'en120.mp4': 0}.get(REC[0], -13)
 def cam_of(i): c = SG[i].get('cam'); return c if c else (1.0, None, .5)
 def camera(i, u, t):
     (z1, y1, a1), (z0, y0, a0) = cam_of(i), cam_of(i - 1) if i else (1.0, None, .5); m = ease(u / .45) if (z1, y1, a1) != (z0, y0, a0) else 1
@@ -140,7 +244,8 @@ def frame(t):
     y = q.get('y0') or q.get('cy') or q.get('yy') or j['y']; c, sb = CAP[i], SUB[i]; al = 1 if i == 0 else min(1, u / .07 + .3); tot = c.height + (sb.height - 10 if sb else 0)
     put(fr, c, 540, y - tot / 2 + c.height / 2, 1, al)
     if sb: put(fr, sb, 540, y + tot / 2 - sb.height / 2, pop((u - .15) / .2) if u > .15 else .01, 1 if u > .15 else 0)
-    put(fr, SEO, 540, 158, 1, .85); return fr
+    if REC is not ES or RC.n / RC.fps > 3.6: put(fr, SEO, 540, 158, 1, .85)
+    return fr
 if len(sys.argv) > 3:
     ims = [cv2.resize(frame(a + d * .8), (270, 480), interpolation=cv2.INTER_AREA) for a, d in T]; ims = [cv2.resize(frame(0), (270, 480), interpolation=cv2.INTER_AREA)] + ims[:]; ims += [ims[0] * 0] * (11 - len(ims)); cv2.imwrite(f'/tmp/s_{ID}.jpg', cv2.hconcat(ims[:11])); sys.exit()
 wav = f'/tmp/{ID}.wav'; cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-t', str(DUR), '-i', 'anullsrc=r=48000:cl=stereo']
