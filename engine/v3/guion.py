@@ -1,6 +1,17 @@
 import json,os,base64,subprocess,urllib.request,hashlib,sys
 # cada trozo: "hablado|en pantalla" ; '#clave' al principio marca un evento
 G={
+'E_es':['#hook Cupón de Hacoo del cien por cien|cupón hacoo del 100 %','y aun así pagas tres con setenta.|y aun así pagas 3,70 €','¿Por qué?|¿por qué?',
+ '#iman Imagina que el cupón es un imán.|el cupón es un imán','#prod Aquí tienes el producto:|aquí, el producto','treinta y cinco con cuarenta y siete.|35,47 €',
+ '#env Y aquí, el envío:|y aquí, el envío','tres con setenta.|3,70 €','#pull Enciendes el imán|enciendes el imán','y se lleva el producto entero.|se lleva el producto',
+ '#stay Pero el envío no se mueve.|el envío no se mueve','#app En la app lo ves:|en la app lo ves','#type escribes ciento veinte Hacoo,|120HACOO','#tap solicitar,|solicitar','#res y solo queda el envío.|solo queda el envío',
+ '#fin Mira esa línea antes de confirmar.|mira esa línea antes de pagar','Guárdalo.|guárdalo'],
+'D_fr':['#hook Ton code Hacoo|ton code hacoo','ne marche pas ?|ne marche pas ?','Il y a trois raisons possibles.|3 raisons possibles',
+ "#n1 Un : l'article n'est pas inclus.|1. article non inclus",'Les coupons sont valables|coupons valables','sur des produits précis.|sur des produits précis',
+ '#n2 Deux : il était déjà soldé.|2. il était déjà soldé','Les promos et les articles spéciaux|promos et spéciaux','sont exclus.|sont exclus',
+ '#n3 Trois : tu as mis un espace.|3. tu as mis un espace',"#join Tout s'écrit collé.|tout s'écrit collé",
+ "#ok Tu changes d'article, tu réessaies,|change et réessaie",'#green et ça passe.|et ça passe',
+ "#app Dans l'appli :|dans l'appli",'#type cent vingt Hacoo,|120HACOO','#tap appliquer,|appliquer','#res et la réduction tombe.|et la réduction tombe',"#fin Jusqu'à cent vingt. Garde-le.|jusqu'à 120, garde-le"],
 'A_es':['#hook El cupón de Hacoo pone|el cupón de hacoo pone','cien por cien,|100 %','hasta ciento veinte euros.|hasta 120 €','¿Y eso qué es?|¿y eso qué es?',
  '#tubo Piensa en un tubo|piensa en un tubo','donde solo caben|donde solo caben','ciento veinte euros.|120 €',
  '#p1 Llega un pedido|llega un pedido','de treinta y cinco.|de 35 €','Cabe entero,|cabe entero','así que lo paga el cupón.|lo paga el cupón',
