@@ -473,6 +473,34 @@ J.update({
   s("From one thirty-eight seventy-six down to eighteen seventy-six.", 8.5, 9.0, [('18,76 €', 170)], sub=('was 138,76 €', 62, 'n_moneyfly'), box='t', cam=(1.25, 1384, 1), yy=1350, fl=1),
   s("Max one twenty, on selected products. Save it.", 11.0, 12.0, [('max 120 €', 124), ('save it', 100)], sub=('120HACOO', 76, 'n_pin'), box='k', yy=1290)]),
 })
+J.update({
+'ZA': dict(rec=ES, seo='cupón hacoo 120 € zapatillas', y=1130, S=[
+  s("¿Cuánto pagué por estas zapatillas de Hacoo?", .2, 2.4, [('¿cuánto pagué?', 124)], sub=('(zapatillas hacoo)', 62, 'n_bag'), y0=920),
+  s("Costaban treinta y cinco con cuarenta y siete, más el envío.", 4.1, 5.5, [('35,47 €', 150)], sub=('+ 3,70 € envío', 64, 'n_truck'), box='t0', yy=1300),
+  s("Puse ciento veinte Hacoo en la casilla del cupón,", 6.5, 9.3, [('120HACOO', 128)], box='f', tc=1),
+  s("solicitar,", 9.5, 10.17, [('solicitar', 112)], hand=1),
+  s("y el producto, a cero.", 10.24, 11.4, [('-35,47 €', 150)], box='c', cam=(1.25, 1048, 1), yy=1330, fl=1),
+  s("Pagué tres con setenta, solo el envío.", 11.4, 11.9, [('3,70 €', 170)], sub=('solo el envío', 64, 'n_truck'), box='t', yy=1300),
+  s("Hasta ciento veinte euros, en productos seleccionados. Guárdalo.", 14.0, 15.1, [('hasta 120 €', 124), ('productos seleccionados', 62)], sub=('120HACOO', 76, 'n_pin'), box='k', yy=1290)]),
+'ZB': dict(rec=E2, seo='hacoo order coupon code 120HACOO', y=1300, S=[
+  s("Three lines on your Hacoo order. Watch them.", 4.9, 4.92, [('hacoo order', 112), ('3 lines', 150)], sub=('(120HACOO)', 62, 'n_eyes'), y0=1300),
+  s("One: the total, one thirty-eight seventy-six.", 4.92, 4.94, [('1. total', 104), ('138,76 €', 120)], spot='t0'),
+  s("Two: shipping, already free.", 4.94, 4.96, [('2. shipping', 104), ('0,00 €', 120)], spot='s'),
+  s("Three: the coupon box, still empty.", 4.96, 5.2, [('3. coupon', 104), ('empty', 120)], spot='f'),
+  s("I type one twenty Hacoo,", 5.3, 8.1, [('120HACOO', 128)], box='f', yy=1185, tc=1),
+  s("apply,", 8.1, 8.43, [('apply', 124)], hand=1),
+  s("and the coupon line takes a hundred and twenty off.", 8.5, 8.95, [('-120 €', 150)], spot='c', fl=1),
+  s("Total: eighteen seventy-six. Selected products only.", 8.95, 9.0, [('18,76 €', 150), ('selected products', 62)], spot='t')]),
+'ZC': dict(rec=E2, seo='hacoo discount code 120HACOO december 2026', y=1300, S=[
+  s("Eighteen seventy-six for four things on Hacoo.", 8.95, 9.0, [('18,76 €', 170)], sub=('4 items', 66, 'n_bag'), box='t', y0=1300),
+  s("Here's how.", 9.0, .4, [("here's how", 140)], rew=1),
+  s("Before the code: one thirty-eight seventy-six.", 3.5, 4.2, [('before', 92), ('138,76 €', 150)], box='tt', yy=1390),
+  s("Coupon box: one twenty Hacoo,", 5.3, 8.1, [('120HACOO', 128)], box='f', yy=1185, tc=1),
+  s("apply,", 8.1, 8.43, [('apply', 124)], hand=1),
+  s("and a hundred and twenty comes off.", 8.5, 8.95, [('-120 €', 170)], box='c', cam=(1.25, 1384, 1), yy=1350, fl=1),
+  s("Max one twenty, on selected products.", 11.0, 12.0, [('max 120 €', 124), ('selected products', 72)], box='k', yy=1290),
+  s("Save it. That's how I paid", 12.0, 8.95, [('save it', 130)], sub=('120HACOO', 76, 'n_pin'), rew=1)]),
+})
 j = J[ID]; REC = j['rec']; B = BX[REC[0]]; SG = j['S']; RC = Rec(*REC); T = []; V = []; t0 = .06
 for q in SG:
     p = tts(q['p'], VS); dv = adur(p); span = abs(q['b'] - q['a']); d = max(dv + .06, 0 if q.get('rew') else span / 1.5); V.append((t0, p)); T.append((t0 if T else 0, d + (0 if T else .06))); t0 += d
