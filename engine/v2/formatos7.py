@@ -303,6 +303,17 @@ J.update({
   s("and it takes ninety percent off one item.", 9.0, 9.9, [('-37,71 €', 150)], sub=('90% off 1 item', 70, 'n_fire'), box='c', cam=(1.25, 1159, 1), cy=1400),
   s("One item, not the whole basket. Save it for later.", 9.9, 10.5, [('1 item only', 116), ('save it', 92)], sub=('90SALES', 76, 'n_pin'), box='t', cy=1400)]),
 })
+J.update({
+'S1': dict(rec=ES, seo='cupón hacoo 120€ código descuento 120HACOO', y=1130, S=[
+  s("Voy a pagar esto en Hacoo, pero antes le pongo el cupón.", .2, 2.4, [('cupón hacoo', 124), ('120 €', 160)], sub=('(míralo en mi carrito)', 62, 'n_bag'), y0=920),
+  s("Con el envío me sale por treinta y nueve con diecisiete.", 4.1, 5.5, [('39,17 €', 150)], sub=('con el envío', 64, None), box='t0', yy=1300),
+  s("Toco la casilla y escribo ciento veinte Hacoo,", 6.2, 9.3, [('120HACOO', 128)], box='f'),
+  s("le doy a solicitar,", 9.4, 10.17, [('solicitar', 112)], hand=1),
+  s("y el cupón descuenta treinta y cinco con cuarenta y siete.", 10.24, 11.4, [('-35,47 €', 150)], box='c', cam=(1.25, 1048, 1), yy=1330),
+  s("Al final pago tres con setenta.", 11.4, 11.9, [('pago 3,70 €', 136)], box='t', yy=1300),
+  s("Va con productos seleccionados, hasta ciento veinte euros.", 14.0, 15.0, [('hasta 120 €', 124), ('productos seleccionados', 64)], box='k', yy=1290),
+  s("Guárdalo y lo tienes para tu próximo pedido.", 15.0, 15.1, [('guárdalo', 130)], sub=('120HACOO', 76, 'n_pin'), box='k', yy=1290)]),
+})
 j = J[ID]; REC = j['rec']; B = BX[REC[0]]; SG = j['S']; RC = Rec(*REC); T = []; V = []; t0 = .06
 for q in SG:
     p = tts(q['p'], VS); dv = adur(p); span = abs(q['b'] - q['a']); d = max(dv + .06, 0 if q.get('rew') else span / 1.5); V.append((t0, p)); T.append((t0 if T else 0, d + (0 if T else .06))); t0 += d

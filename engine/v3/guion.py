@@ -1,6 +1,9 @@
 import json,os,base64,subprocess,urllib.request,hashlib,sys
 # cada trozo: "hablado|en pantalla" ; '#clave' al principio marca un evento
 G={
+'N_en':['#hook Searching for a Hacoo discount code?|','#look Watch what it does to this basket.|','#i1 Football boots,|','#i2 black high-tops,|','#i3 trainers,|','#i4 and a beanie.|','#sum One hundred thirty-eight, seventy-six.|',
+ '#box At checkout, go to the coupon box,|','#type type one twenty Hacoo, all one word,|','#tap hit apply,|','#off and a hundred and twenty euros come off.|','#now Now I pay eighteen seventy-six.|',
+ "#max One twenty is the maximum, on selected products.|",'#fin Save it before you order.|'],
 'E_es':['#hook Cupón de Hacoo del cien por cien|cupón hacoo del 100 %','y aun así pagas tres con setenta.|y aun así pagas 3,70 €','¿Por qué?|¿por qué?',
  '#iman Imagina que el cupón es un imán.|el cupón es un imán','#prod Aquí tienes el producto:|aquí, el producto','treinta y cinco con cuarenta y siete.|35,47 €',
  '#env Y aquí, el envío:|y aquí, el envío','tres con setenta.|3,70 €','#pull Enciendes el imán|enciendes el imán','y se lleva el producto entero.|se lleva el producto',
