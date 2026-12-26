@@ -534,8 +534,8 @@ J.update({
   s("y le das a solicitar.", 9.5, 10.17, [('3. solicitar', 120)], hand=1, cy=1120),
   s("El descuento sale justo debajo: menos treinta y cinco con cuarenta y siete.", 10.24, 11.4, [('-35,47 €', 150)], box='c', cam=(1.25, 1048, 1), yy=1330, fl=1),
   s("Va en productos seleccionados, hasta ciento veinte euros. Guárdalo.", 14.0, 15.1, [('hasta 120 €', 124), ('productos seleccionados', 62)], sub=('120HACOO', 76, 'n_pin'), box='k', yy=1290)]),
-'W5': dict(rec=F2, seo='où mettre le code promo hacoo', y=1190, S=[
-  s("Où mettre le code promo Hacoo ? Ici.", .4, .45, [('où mettre', 118), ('le code ?', 130)], sub=('(hacoo)', 62, 'n_eyes'), y0=1240),
+'W5': dict(rec=F2, seo='code promo hacco · coupon haccco · code reduc hacco 2026', y=1190, S=[
+  s("Code promo Hacoo, code réduc deux mille vingt-six : où le mettre ? Ici.", .4, .45, [('code promo', 118), ('hacco 2026', 124)], sub=('(code réduc ici)', 62, 'n_eyes'), y0=1240),
   s("Sur la page de paiement, la case juste au-dessus du total.", .45, 1.0, [('la case', 130)], sub=('au-dessus du total', 62, 'n_eyes'), box='f', cy=1100),
   s("Tu tapes S, E, vingt-cinq,", 1.0, 3.3, [('SE25', 160)], box='f', cy=1100, tc=1),
   s("tu appuies sur appliquer,", 4.8, 5.62, [('appliquer', 112)], hand=1),
@@ -549,6 +549,14 @@ J.update({
   s("You have to tap apply.", 8.12, 8.43, [('tap apply', 130)], hand=1),
   s("Now a hundred and twenty comes off.", 8.5, 8.95, [('-120 €', 170)], box='c', cam=(1.25, 1384, 1), yy=1350, fl=1),
   s("Eighteen seventy-six total. Selected products only. Save it.", 8.95, 9.0, [('18,76 €', 150), ('save it', 90)], sub=('120HACOO', 72, 'n_pin'), box='t', yy=1330)]),
+})
+J.update({'W7': dict(rec=ES, seo='código descuento hacco diciembre 2026 · cupón haccco', y=1130, S=[
+  s("Cupón de Hacoo, diciembre dos mil veintiséis. Lo pruebo en este pedido.", 4.1, 5.5, [('cupón hacco', 128), ('diciembre 2026', 104)], sub=('(lo pruebo aquí)', 62, 'n_eyes'), box='t0', y0=1300),
+  s("Total: treinta y nueve con diecisiete.", 5.5, 5.52, [('39,17 €', 160)], box='t0', yy=1300),
+  s("Escribo ciento veinte Hacoo,", 6.5, 9.3, [('120HACOO', 128)], box='f', tc=1),
+  s("le doy a solicitar,", 9.5, 10.17, [('solicitar', 120)], hand=1),
+  s("y salta el descuento: menos treinta y cinco con cuarenta y siete.", 10.24, 11.4, [('-35,47 €', 150)], box='c', cam=(1.25, 1048, 1), yy=1330, fl=1),
+  s("Pago tres con setenta, solo el envío. Productos seleccionados. Guárdalo y vuelve a verlo.", 11.4, 11.9, [('3,70 €', 170), ('guárdalo', 80)], sub=('120HACOO', 72, 'n_pin'), box='t', yy=1300)]),
 })
 j = J[ID]; REC = j['rec']; B = BX[REC[0]]; SG = j['S']; RC = Rec(*REC); T = []; V = []; t0 = .06
 for q in SG:
