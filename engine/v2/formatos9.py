@@ -550,13 +550,13 @@ J.update({
   s("Now a hundred and twenty comes off.", 8.5, 8.95, [('-120 €', 170)], box='c', cam=(1.25, 1384, 1), yy=1350, fl=1),
   s("Eighteen seventy-six total. Selected products only. Save it.", 8.95, 9.0, [('18,76 €', 150), ('save it', 90)], sub=('120HACOO', 72, 'n_pin'), box='t', yy=1330)]),
 })
-J.update({'W7': dict(rec=ES, seo='código descuento hacco diciembre 2026 · cupón haccco', y=1130, S=[
-  s("Cupón de Hacoo, diciembre dos mil veintiséis. Lo pruebo en este pedido.", 4.1, 5.5, [('cupón hacco', 128), ('diciembre 2026', 104)], sub=('(lo pruebo aquí)', 62, 'n_eyes'), box='t0', y0=1300),
-  s("Total: treinta y nueve con diecisiete.", 5.5, 5.52, [('39,17 €', 160)], box='t0', yy=1300),
+J.update({'W7': dict(rec=ES, seo='código descuento hacco diciembre 2026 · cupón haccco', y=1090, S=[
+  s("Cupón de Hacoo, diciembre dos mil veintiséis. Lo pruebo en este pedido.", 4.1, 5.5, [('cupón hacco', 128), ('diciembre 2026', 104)], sub=('(lo pruebo aquí)', 62, 'n_eyes'), box='t0', y0=1090),
+  s("Total: treinta y nueve con diecisiete.", 5.5, 5.52, [('39,17 €', 160)], box='t0', yy=1090),
   s("Escribo ciento veinte Hacoo,", 6.5, 9.3, [('120HACOO', 128)], box='f', tc=1),
   s("le doy a solicitar,", 9.5, 10.17, [('solicitar', 120)], hand=1),
-  s("y salta el descuento: menos treinta y cinco con cuarenta y siete.", 10.24, 11.4, [('-35,47 €', 150)], box='c', cam=(1.25, 1048, 1), yy=1330, fl=1),
-  s("Pago tres con setenta, solo el envío. Productos seleccionados. Guárdalo y vuelve a verlo.", 11.4, 11.9, [('3,70 €', 170), ('guárdalo', 80)], sub=('120HACOO', 72, 'n_pin'), box='t', yy=1300)]),
+  s("y salta el descuento: menos treinta y cinco con cuarenta y siete.", 10.24, 11.4, [('-35,47 €', 150)], box='c', cam=(1.25, 1048, 1), yy=1090, fl=1),
+  s("Pago tres con setenta, solo el envío. Productos seleccionados. Guárdalo y vuelve a verlo.", 11.4, 11.9, [('3,70 €', 170), ('guárdalo', 80)], sub=('120HACOO', 72, 'n_pin'), box='t', yy=1090)]),
 })
 j = J[ID]; REC = j['rec']; B = BX[REC[0]]; SG = j['S']; RC = Rec(*REC); T = []; V = []; t0 = .06
 for q in SG:
