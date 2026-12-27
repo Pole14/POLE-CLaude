@@ -558,6 +558,7 @@ J.update({'W7': dict(rec=ES, seo='código descuento hacco diciembre 2026 · cup�
   s("y salta el descuento: menos treinta y cinco con cuarenta y siete.", 10.24, 11.4, [('-35,47 €', 150)], box='c', cam=(1.25, 1048, 1), yy=1090, fl=1),
   s("Pago tres con setenta, solo el envío. Productos seleccionados. Guárdalo y vuelve a verlo.", 11.4, 11.9, [('3,70 €', 170), ('guárdalo', 80)], sub=('120HACOO', 72, 'n_pin'), box='t', yy=1090)]),
 })
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'jobs_lg.py')).read())
 j = J[ID]; REC = j['rec']; B = BX[REC[0]]; SG = j['S']; RC = Rec(*REC); T = []; V = []; t0 = .06
 for q in SG:
     p = tts(q['p'], VS); dv = adur(p); span = abs(q['b'] - q['a']); d = max(dv + .06, 0 if q.get('rew') else span / 1.5); V.append((t0, p)); T.append((t0 if T else 0, d + (0 if T else .06))); t0 += d
