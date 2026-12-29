@@ -1,0 +1,76 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:TT;src:url(f/tt.ttf);font-weight:300 900;font-stretch:75% 150%}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;font-family:TT;background:#000}
+#r,.s{position:absolute;inset:0;overflow:hidden}.t{position:absolute;white-space:pre;text-align:center;line-height:.98;letter-spacing:-.01em}
+.c{position:absolute}.s>.t,.s>.c{translate:0 45px}</style><div id="r"></div><script>
+const Q=new URLSearchParams(location.search),C=Q.get('c')||'M1',L=Q.get('l')||'es';
+const RED='#EE2B2F',INK='#17120F',CRE='#FFF3E0',GRN='#0E9F55',NAVY='#16225F',GOLD='#FFC533',WH='#fff';
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,k)=>a+(b-a)*k,out=k=>1-Math.pow(1-cl(k),4),io=k=>{k=cl(k);return k<.5?8*k**4:1-8*(1-k)**4},
+back=k=>{k=cl(k);const c=1.9;return 1+(c+1)*(k-1)**3+c*(k-1)**2},p=(u,a,d)=>cl((u-a)/d);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const T=(s,x,y,z,o={})=>`<div class=t style="left:${x}px;top:${y}px;font-size:${z}px;color:${o.c||INK};font-weight:${o.w||900};font-stretch:${o.wd||100}%;opacity:${o.op??1};transform:translate(${o.al=='l'?0:o.al=='r'?-100:-50}%,-50%) rotate(${o.r||0}deg) scale(${o.s??1})">${s}</div>`;
+const pop=(u,a)=>u<a?{op:0}:{s:mix(.55,1,back((u-a)/.32)),op:cl((u-a)/.08)};
+const up=(u,a)=>({k:out((u-a)/.4),op:cl((u-a)/.12)});
+const E=(n,x,y,z,o={})=>`<img class=c src="f/${n}.png" style="left:${x-z/2}px;top:${y-z/2}px;width:${z}px;opacity:${o.op??1};transform:rotate(${o.r||0}deg) scale(${o.s??1})">`;
+const pill=(s,x,y,z,bg,c,o={})=>`<div class=t style="left:${x}px;top:${y}px;font-size:${z}px;color:${c};background:${bg};font-weight:800;padding:${z*.32}px ${z*.6}px;border-radius:${z}px;opacity:${o.op??1};transform:translate(-50%,-50%) rotate(${o.r||0}deg) scale(${o.s??1})">${s}</div>`;
+const tag=(s,e,y,z,u,c)=>{const o=pop(u,.3);return `<div class=t style="left:540px;top:${y}px;font-size:${z}px;color:${c};font-weight:700;opacity:${o.op};transform:translate(-50%,-50%) scale(${o.s??1})">(${s} <img src="f/${e}.png" style="height:${z*1.05}px;vertical-align:-0.18em">)</div>`};const save=(s,y,u)=>{const o=pop(u,.15);return `<div class=t style="left:540px;top:${y}px;font-size:56px;color:${INK};background:${CRE};padding:16px 38px;border-radius:60px;opacity:${o.op};transform:translate(-50%,-50%) scale(${o.s??1})">${s} <img src="f/n_pin.png" style="height:58px;vertical-align:-0.2em"></div>`};
+const S={es:{a:'código hacoo',b:'¿cuántos € son?',tag:'comprobado',pides:'si pides',quita:'te quita',tope:'TOPE 14 €',m1:'y con 211 €…',m2:'los mismos 14',app:'así sale en la app',l1:'lo aprovechas al máximo',l2:'con unos',r:['14 %, máximo 14 €','primer pedido','productos seleccionados'],save:'guárdalo'},
+fr:{a:'code promo hacco',b:'ça fait combien ?',tag:'vérifié',pides:'commande de',quita:'tu enlèves',tope:'MAXIMUM 14 €',m1:'et avec 211 €…',m2:'toujours 14',app:"dans l'appli",l1:'la remise maximale',l2:'dès environ',r:['-14 %, maximum 14 €','première commande','produits sélectionnés'],save:'enregistre-la'}}[L];
+// ---------- M1: la curva que se queda plana ----------
+const X=v=>120+v/225*810,Y=v=>1420-v/17*520,off=v=>Math.min(.14*v,14);
+function chart(v,col,ac,o={}){const a=o.a??1,pts=[[0,0]];if(v>100)pts.push([100,14]);pts.push([v,off(v)]);
+ const d=pts.map((q,i)=>(i?'L':'M')+X(q[0])+' '+Y(q[1])).join(' ');const capk=o.cap??0,cx=X(v),cy=Y(off(v));
+ return `<svg class=c style="left:0;top:0;opacity:${a}" width=1080 height=1920><path d="M120 1420H940" stroke="${col}" stroke-width=8 stroke-linecap=round />
+ ${[50,100,150,200].map(n=>`<path d="M${X(n)} 1420v22" stroke="${col}" stroke-width=6 /><text x=${X(n)} y=1492 text-anchor=middle font-family=TT font-weight=800 font-size=42 fill="${col}">${n} €</text>`).join('')}
+ <path d="M120 ${Y(14)}H${mix(120,940,io(capk))}" stroke="${ac}" stroke-width=7 stroke-dasharray="4 20" stroke-linecap=round opacity=${capk>0?1:0} />
+ <path d="${d} V1420 H120Z" fill="${ac}" opacity=.17 /><path d="${d}" fill=none stroke="${ac}" stroke-width=22 stroke-linejoin=round stroke-linecap=round />
+ <path d="M${cx} ${cy}V1420" stroke="${ac}" stroke-width=5 opacity=.6 /><circle cx=${cx} cy=${cy} r=${34+(o.pu||0)} fill="${ac}"/><circle cx=${cx} cy=${cy} r=15 fill="${o.in||WH}"/></svg>`}
+const hookM1=(u,sv)=>{const b=Math.sin(u*5)*4;const w=mix(150,100,out(u/.5+.35));
+ return `<div class=s style="background:${RED}">`+T(S.a,540,330,L=='es'?118:104,{c:CRE})+T('14 %',540,545,330,{c:GOLD,wd:Math.max(100,Math.min(118,w))})+T(S.b,540,752,104,{c:WH})
+ +(sv?save(S.save,866,u):tag(S.tag,'check',850,56,u,CRE))
+ +chart(100,CRE,GOLD,{pu:b,cap:1,in:RED})+'</div>'};
+const wipe=(h,k,x,y)=>`<div class=s style="clip-path:circle(${mix(0,2300,io(k))}px at ${x}px ${y}px)">${h}</div>`;
+function nums(v,c1,c2,o={}){return T(S.pides,300,400,56,{c:c1,w:700})+T(Math.round(v)+' €',300,520,150,{c:c1})+T(S.quita,780,400,56,{c:c1,w:700})+T('-'+eur(off(v)).replace(',00',''),780,520,o.z||150,{c:c2,s:o.s||1})}
+function M1(i,u,d){
+ if(i==0)return hookM1(u);
+ if(i==1){const st=[[0,0],[.5,20],[1.7,20],[2.2,50],[3.3,50],[3.9,100],[99,100]];let v=0;for(let k=0;k<st.length-1;k++)if(u>=st[k][0])v=mix(st[k][1],st[k+1][1],io((u-st[k][0])/(st[k+1][0]-st[k][0])));
+  let s=1;for(const h of [.5,2.2,3.9])if(u>h&&u<h+.35)s=1+.16*Math.sin((u-h)/.35*Math.PI);
+  return wrap(hookM1(d0()),`<div class=s style="background:${CRE}">`+nums(v,INK,RED,{s})+T('14 %',540,700,110,{c:RED,...pop(u,.25)})+chart(v,INK,RED)+'</div>',u,X(100),Y(14))}
+ if(i==2){const v=mix(100,211,io((u-.35)/1.1)),hit=u>1.45&&u<1.9?Math.sin((u-1.45)*42)*7*(1.9-u)/.45:0;
+  return `<div class=s style="background:${CRE};transform:translateX(${hit}px)">`+nums(v,INK,RED)+(u<1.45?T(S.m1,540,700,92,{c:INK,...pop(u,.1)}):T(S.m2,540,700,104,{c:RED,...pop(u,1.45)}))+chart(v,INK,RED,{cap:p(u,.5,.8)})+pill(S.tope,540,Y(14)-86,52,INK,WH,pop(u,1.5))+'</div>'}
+ if(i==3){const n=1+Math.min(101,Math.floor(cl(u-.45,0,9)*(102/2.4))),k=out(u/.45),done=n>24;const h=`<div class=s style="background:${INK}">`+T(S.app,540,360,92,{c:WH,...pop(u,.05)})+T('211,51 €',540,520,130,{c:done?'#8b8178':WH,s:done?.8:1})+(done?`<div class=c style="left:${540-250*out((n-24)/8)}px;top:514px;width:${500*out((n-24)/8)}px;height:12px;background:${RED}"></div>`+T('197,51 €',540,680,190,{c:GOLD,...pop(n-24,0)}):'')
+  +`<div class=c style="left:70px;top:${mix(1700,850,k)}px;width:900px;height:534px;border-radius:44px;overflow:hidden;transform:rotate(${mix(5,-1.5,k)}deg);background:#eee"><img src="f/d_${String(n).padStart(3,'0')}.jpg" style="width:900px;display:block">`
+  +(done?`<div class=c style="left:10px;top:364px;width:880px;height:58px;border:8px solid ${RED};clip-path:inset(0 ${100-100*out((n-24)/14)}% 0 0)"></div>`:'')+'</div></div>';
+  return wrap(M1(2,D[2],D[2]),h,u,X(211),Y(14))}
+ if(i==4){const R=S.r.map((s,k)=>{const q=up(u,1.0+k*.55);return `<div class=c style="left:110px;top:${930+k*170+(1-q.k)*120}px;width:830px;height:140px;border-radius:36px;background:${INK};opacity:${q.op}"></div>`+E('check',195,1000+k*170+(1-q.k)*120,72,{op:q.op,s:u<1.2+k*.55?0:back((u-1.2-k*.55)/.3)})+T(s,255,1000+k*170+(1-q.k)*120,L=='es'?54:52,{c:WH,w:800,al:'l',op:q.op})}).join('');
+  return wrap(M1(3,D[3],D[3]),`<div class=s style="background:${GOLD}">`+T(S.l1,540,360,76,{c:INK,w:800,...pop(u,.1)})+T(S.l2,540,470,84,{c:INK,...pop(u,.3)})+T('100 €',540,670,300,{c:RED,...pop(u,.45)})+R+'</div>',u,540,960)}
+ return wrap(M1(4,D[4],D[4]),hookM1(u,1),u,540,670)}
+const d0=()=>D[0],wrap=(a,b,u,x,y)=>u<.5?a+wipe(b,u/.5,x,y):b;
+// ---------- M2: el calendario que se arranca ----------
+const page=(mes,n,x,y,o={})=>`<div class=c style="left:${x-310}px;top:${y-340}px;width:620px;height:680px;border-radius:44px;background:${CRE};overflow:hidden;opacity:${o.op??1};transform-origin:50% 0;transform:translate(${o.tx||0}px,${o.ty||0}px) rotate(${o.r||0}deg) scale(${o.s??1})"><div style="height:150px;background:${RED};color:#fff;font-weight:900;font-size:84px;text-align:center;line-height:150px">${mes}</div>
+ <div style="font-size:${String(n).length>1?400:460}px;font-weight:900;text-align:center;line-height:500px;color:${INK};letter-spacing:-.04em">${n}</div></div>`+(o.r?'':[-150,150].map(q=>`<div class=c style="left:${x+q-18}px;top:${y-385}px;width:36px;height:92px;border-radius:18px;background:${GOLD}"></div>`).join(''));
+const hookM2=(u,sv)=>`<div class=s style="background:${NAVY}">`+T('¿hacoo llega',540,340,128,{c:WH})+T('para reyes?',540,475,148,{c:GOLD})+(sv?save('guárdalo',632,u):tag('comprobado','check',600,58,u,WH))+page('ENERO','6',540,1080,{s:1+.012*Math.sin(u*5)})+E('n_gift',870,1370,210,{r:Math.sin(u*5)*7})+'</div>';
+const tear=(a,k)=>k>=1?'':page(...a,540,1080,{r:.01+38*k*k,ty:1500*k*k,tx:260*k});
+function rec(u,z){ // zoom real sobre el plazo de entrega
+ const k=io(p(u,.9,.9)),W=mix(900,1900,k)*z,ox=mix(0,-40,k),oy=mix(-125,-760,k);return `<div class=c style="left:75px;top:800px;width:900px;height:470px;border-radius:44px;overflow:hidden;background:#eee"><img src="f/a.jpg" style="position:absolute;left:${ox}px;top:${oy}px;width:${W}px">`
+ +(u>1.8?`<div class=c style="left:22px;top:${718/1180*1900-760-52}px;width:740px;height:100px;border:10px solid ${RED};clip-path:inset(0 ${100-100*out((u-1.8)/.35)}% 0 0)"></div>`:'')+'</div>'}
+function grid(u,o={}){const cw=122,x0=113,y0=830,h=['L','M','X','J','V','S','D'];let s=`<div class=c style="left:75px;top:700px;width:930px;height:870px;border-radius:44px;background:${CRE}"></div>`+h.map((c,i)=>T(c,x0+i*cw+61,y0-60,48,{c:'#9b8d7c',w:800})).join('');
+ for(let n=1;n<=31;n++){const i=n+3,x=x0+(i%7)*cw+61,y=y0+Math.floor(i/7)*140+60;let bg='',c=INK,sc=1;
+  if(n==6){bg=GOLD;sc=u>.35?mix(1.6,1,back((u-.35)/.35)):1;if(u<.35)bg=''}
+  if(n>=8&&n<=17){const a=1.5+(n-8)*.1;if(u>a){bg=GRN;c=WH;sc=mix(.5,1,back((u-a)/.25))}}
+  s+=(bg?`<div class=c style="left:${x-54}px;top:${y-54}px;width:108px;height:108px;border-radius:30px;background:${bg};transform:scale(${sc})"></div>`:'')+T(n,x,y,58,{c,w:800})}
+ return s}
+function M2(i,u,d){
+ if(i==0)return hookM2(u);
+ if(i==1){const k=p(u,.1,.55);return `<div class=s style="background:${NAVY}">`+T('miré un pedido',540,355,110,{c:WH,...pop(u,.35)})+T('el 27 de diciembre',540,485,104,{c:GOLD,...pop(u,.55)})+page('DICIEMBRE','27',540,1080)+E('n_box',860,1385,230,u>.8?{s:back((u-.8)/.35),r:-8}:{op:0})+tear(['ENERO','6'],k)+'</div>'}
+ if(i==2)return wrap(M2(1,D[1],D[1]),`<div class=s style="background:${CRE}">`+T('entrega estimada',540,360,100,{c:INK,...pop(u,.15)})+(u>1.8?T('8 – 17 enero',540,530,150,{c:GRN,...pop(u,1.8)}):T('en la app…',540,520,90,{c:'#9b8d7c',w:700,...pop(u,.4)}))+rec(u,1)+E('n_truck',mix(-200,850,out((u-2.1)/.8)),1430,190)+'</div>',u,860,1385);
+ if(i==3)return wrap(M2(2,D[2],D[2]),`<div class=s style="background:${NAVY}">`+T(u<1.4?'reyes es el 6':'y llega del 8 al 17',540,390,u<1.4?130:112,{c:u<1.4?GOLD:WH,...pop(u,u<1.4?.25:1.4)})+T('enero 2027',540,560,80,{c:CRE,w:700})+grid(u)+'</div>',u,540,1080);
+ if(i==4){const s=u<.12?mix(2.4,1,p(u,0,.12)):1,sh=u>.12&&u<.4?Math.sin(u*70)*10*(.4-u)/.28:0;return `<div class=s style="background:${RED};transform:translate(${sh}px,${-sh}px)">`+T('para reyes',540,700,130,{c:CRE})+T('no llega',540,920,250,{c:WH,s,r:-5})+T('según el plazo de la app',540,1130,66,{c:CRE,w:700,...pop(u,.5)})+T('(envío estándar, España)',540,1215,52,{c:CRE,w:600,...pop(u,.7)})+'</div>'}
+ if(i==5){const row=(k,a,b,e,c)=>{const q=up(u,.35+k*1.05);return `<div class=c style="left:75px;top:${620+k*400+(1-q.k)*160}px;width:900px;height:350px;border-radius:48px;background:${c};opacity:${q.op}"></div>`+E(e,210,795+k*400+(1-q.k)*160,190,{op:q.op,s:u<.5+k*1.05?0:back((u-.5-k*1.05)/.35)})+T(a,340,735+k*400+(1-q.k)*160,72,{c:WH,w:800,al:'l',op:q.op})+T(b,340,850+k*400+(1-q.k)*160,76,{c:GOLD,al:'l',op:q.op})};
+  return wrap(M2(4,D[4],D[4]),`<div class=s style="background:${CRE}">`+T('entonces…',540,400,140,{c:INK,...pop(u,.1)})+row(0,'¿es un regalo?','plan B en tienda','n_gift',INK)+row(1,'¿no hay prisa?','pídelo ya','n_box',NAVY)+'</div>',u,540,920)}
+ return wrap(M2(5,D[5],D[5]),hookM2(u,1),u,540,1080)}
+const F={M1,M2}[C];window.D=JSON.parse(Q.get('d')||'null')||(C=='M1'?[2.6,5.4,3.2,3.6,3.8,2.2]:[2.6,2.6,3.8,4.2,2.6,3.8,2.2]);
+window.total=()=>D.reduce((a,b)=>a+b,0);
+window.seek=async t=>{document.getElementById('r').style.transform=`scale(${1+.022*Math.sin(Math.PI*t/total())})`;let i=0;while(i<D.length-1&&t>=D[i])t-=D[i++];document.getElementById('r').innerHTML=F(i,t,D[i]);await Promise.all([...document.images].map(m=>m.decode().catch(()=>{})))};
+document.fonts.load('900 50px TT').then(()=>seek(+Q.get('t')||0)).then(()=>{window.ok=1});
+</script>
