@@ -559,6 +559,7 @@ J.update({'W7': dict(rec=ES, seo='código descuento hacco diciembre 2026 · cup�
   s("Pago tres con setenta, solo el envío. Productos seleccionados. Guárdalo y vuelve a verlo.", 11.4, 11.9, [('3,70 €', 170), ('guárdalo', 80)], sub=('120HACOO', 72, 'n_pin'), box='t', yy=1090)]),
 })
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'jobs_lg.py')).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'jobs_14.py')).read())
 j = J[ID]; REC = j['rec']; B = BX[REC[0]]; SG = j['S']; RC = Rec(*REC); T = []; V = []; t0 = .06
 for q in SG:
     p = tts(q['p'], VS); dv = adur(p); span = abs(q['b'] - q['a']); d = max(dv + .06, 0 if q.get('rew') else span / 1.5); V.append((t0, p)); T.append((t0 if T else 0, d + (0 if T else .06))); t0 += d
@@ -567,7 +568,7 @@ CAP = [None if not q['cap'] and not q.get('hk') else vstack([txt(c[0], c[1], WHT
 DY0 = {'le18.mp4': 7, 'h180.mp4': -9, 'se25.mp4': -9, 'en90.mp4': -8, 'es120.mp4': 0, 'en120b.mp4': 0, 'en120.mp4': 0}.get(REC[0], -13)
 def cam_of(i): c = SG[i].get('cam'); return c if c else (1.0, None, .5)
 def camera(i, u, t):
-    (z1, y1, a1), (z0, y0, a0) = cam_of(i), cam_of(i - 1) if i else (1.0, None, .5); m = ease(u / .45) if (z1, y1, a1) != (z0, y0, a0) else 1
+    (z1, y1, a1), (z0, y0, a0) = cam_of(i), cam_of(i - 1) if i else (cam_of(0) if ID[0] == 'P' else (1.0, None, .5)); m = ease(u / .45) if (z1, y1, a1) != (z0, y0, a0) else 1
     c = lambda y: 760 if y is None else y * S - 200
     z = z0 + (z1 - z0) * m; return z * (1 + .022 * t / DUR), c(y0) + (c(y1) - c(y0)) * m, a0 + (a1 - a0) * m
 def rec_t(i, u):

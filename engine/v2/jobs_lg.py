@@ -47,3 +47,8 @@ J.update({
   [[('codice sconto', 116), ('hacoo', 160)], ('(funziona)', 64, 'check'), [('4 paia', 100), ('182,67 €', 150)], [('applica', 120)], [('-32,88 €', 150)], ('-18%', 70, 'n_gift'),
    [('149,79 €', 160)], ('spedizione gratuita', 60, 'n_truck'), [('fino a 40 €', 120), ('prodotti selezionati', 60)], ('salvalo', 70, 'n_pin')]),
 })
+J['L4'] = mk('L', 'código promocional hacoo · cupón hacco activo', [
+  "Código promocional Hacoo. Activo.", "Mi carrito: ciento cuarenta y ocho con cero tres.", "Pongo LIL veinte en la casilla del cupón,", "aplicar,",
+  "y me quitan veintinueve con sesenta y uno.", "Pago ciento dieciocho con cuarenta y dos, sin gastos de envío.", "Veinte por ciento, hasta treinta euros en productos seleccionados. Código promocional Hacoo."],
+  [[('código', 130), ('promocional', 120), ('hacoo', 150)], ('(activo)', 64, 'check'), [('mi carrito', 100), ('148,03 €', 150)], [('aplicar', 120)], [('-29,61 €', 150)], ('-20 %', 70, 'n_gift'),
+   [('118,42 €', 160)], ('envío 0,00 €', 64, 'n_truck'), [('-20 %', 130), ('hasta 30 €', 80)], ('productos seleccionados', 54, 'n_pin')])
