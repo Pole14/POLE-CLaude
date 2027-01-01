@@ -90,7 +90,11 @@ def drawmark(im,m,u,d,tf):
     if y0<0: red=red.crop((0,-y0,1080,red.height)); y0=0
     im.alpha_composite(red,(0,y0))
 def main(v,out,still):
-    S=VV[v]; G_=.12; ids=list(dict.fromkeys(s['v'] for s in S)); W={k:wav(k) for k in ids}; D={k:round((len(W[k])/48000+G_)*30)/30 for k in ids}; D[ids[-1]]+=.3; T0={}; t=0
+    global wav
+    if v=='E':
+        A=sf.read('e_hugo.wav')[0].astype(np.float32); C=[0,3.42/1.05,7.8/1.05,9.92/1.05,len(A)/48000]; C=[round(c*30)/30 for c in C]
+        wav=lambda k:A[int(C[int(k[1])-1]*48000):int(C[int(k[1])]*48000)]
+    S=VV[v]; G_=0 if v=='E' else .12; ids=list(dict.fromkeys(s['v'] for s in S)); W={k:wav(k) for k in ids}; D={k:round((len(W[k])/48000+G_)*30)/30 for k in ids}; D[ids[-1]]+=.3; T0={}; t=0
     for k in ids: T0[k]=t; t+=D[k]
     TOT=t; au=np.zeros(int(TOT*48000)+10,np.float32)
     for k in ids: a=int(T0[k]*48000); au[a:a+len(W[k])]+=W[k][:len(au)-a]
